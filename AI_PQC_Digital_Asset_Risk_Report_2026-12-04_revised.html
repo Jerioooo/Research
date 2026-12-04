@@ -1,0 +1,782 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI加速下的全球密码学迁移与数字资产系统性风险</title><style>
+*{box-sizing:border-box}
+html{font-family:-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC',sans-serif;color:#1D2733;font-size:10pt;line-height:1.72;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0}
+p{margin:0 0 3.2mm;text-align:justify;orphans:3;widows:3}
+h1{font-size:17pt;line-height:1.35;color:#193750;margin:0 0 5mm;padding-bottom:2.5mm;border-bottom:1.6pt solid #193750;margin-top:9mm;break-after:avoid}
+h1#执行摘要,h1[id^="附录a"],h1[id^="附录b"]{break-before:page;margin-top:0}
+h1.first{break-before:auto}
+h2{font-size:12.5pt;color:#284B64;margin:6mm 0 2.5mm;break-after:avoid}
+sup{font-size:70%;line-height:0}
+ul,ol{margin:0 0 3.2mm;padding-left:5mm}li{margin-bottom:1.6mm}
+a{color:#1F6F8B;text-decoration:none;word-break:break-all}
+/* cover */
+.cover{height:297mm;padding:34mm 24mm 20mm;background:linear-gradient(180deg,#F3F6F9 0,#fff 62%);position:relative;break-after:page}
+.cover:before{content:"";position:absolute;left:0;top:0;width:100%;height:9mm;background:#193750}
+.cover .kick{font-size:9pt;letter-spacing:.18em;color:#1F6F8B;font-weight:700;margin-bottom:6mm}
+.cover h1.title{font-size:29pt;line-height:1.3;border:0;padding:0;margin:0 0 6mm;break-before:auto}
+.cover .sub{font-size:14pt;color:#44505E;margin-bottom:14mm}
+.cover .meta{font-size:10pt;color:#44505E;border-left:3pt solid #1F6F8B;padding:1mm 0 1mm 5mm;margin-bottom:12mm}
+.cover .meta div{margin-bottom:1.5mm}
+.cover .core{background:#fff;border:1pt solid #C9D2DC;border-top:3pt solid #193750;padding:6mm 7mm;font-size:10.5pt;line-height:1.8}
+.cover .core b{color:#193750}
+/* toc */
+.toc h1{break-before:auto;margin-top:0}
+.toc{break-after:page}
+.toc .l1{display:flex;gap:2mm;font-weight:700;color:#193750;margin-top:2.6mm;font-size:10.5pt;line-height:1.5}
+.toc .l2{display:flex;gap:2mm;padding-left:7mm;color:#44505E;font-size:9.5pt;line-height:1.55}
+.toc .d{flex:1;border-bottom:.6pt dotted #9AA7B5;transform:translateY(-1.6mm)}
+.toc .pg{min-width:7mm;text-align:right}
+/* tables */
+table{border-collapse:collapse;width:100%;margin:2mm 0 4.5mm;font-size:8.6pt;line-height:1.55}
+th{background:#193750;color:#fff;text-align:left;font-weight:700;padding:1.8mm 2.2mm;border:.5pt solid #193750}
+td{padding:1.6mm 2.2mm;border:.5pt solid #C9D2DC;vertical-align:top}
+tr{break-inside:avoid}
+tbody tr:nth-child(even) td{background:#F6F8FA}
+thead{display:table-header-group}
+table.t31 tbody{break-inside:avoid}
+table.t31 tr.grp td{background:#E1E8EF;color:#193750;font-weight:700;padding:1.4mm 2.2mm}
+table.t31 td:first-child{white-space:nowrap;color:#44505E}
+/* figures */
+figure.fig{margin:3mm 0 5mm;break-inside:avoid}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig .gap{height:3.5mm}
+figcaption{font-size:8.4pt;line-height:1.55;color:#5B6674;margin-top:2.5mm;text-align:left}
+figcaption b{color:#193750}
+/* callout */
+.callout{border:1pt solid #D98E04;background:#FFF8EA;border-left:4pt solid #D98E04;padding:4mm 5mm 2mm;margin:2mm 0 5mm;break-inside:avoid;font-size:9.2pt;line-height:1.65}
+.callout .ct{font-weight:700;color:#8A5A00;font-size:10.3pt;margin-bottom:2mm}
+.callout ol{padding-left:5mm;margin-bottom:1mm}
+.callout li{margin-bottom:1.6mm;text-align:justify}
+h1[id^="附录b"] ~ p{font-size:8.6pt;line-height:1.55;margin-bottom:2mm;text-align:left}
+em{color:#5B6674}
+
+html{background:#E9EDF1;font-size:16px}
+body{max-width:920px;margin:0 auto;background:#fff;padding:0 56px 64px;box-shadow:0 0 24px rgba(0,0,0,.08)}
+.cover{height:auto;min-height:0;margin:0 -56px 32px;padding:64px 56px 48px;break-after:auto}
+h1{break-before:auto!important;margin-top:56px!important;font-size:1.55rem}
+h1#执行摘要{margin-top:0!important}
+h2{font-size:1.18rem}
+p,li{font-size:1rem}
+table{font-size:.86rem;display:block;overflow-x:auto}
+table.t31 tbody,table.dt{break-inside:auto}
+.toc{break-after:auto}
+.toc .pg{display:none}
+.toc a{color:inherit;display:flex;gap:2mm;flex:1}
+.toc .l1,.toc .l2{display:block}
+.toc .d{display:none}
+.toc .l1{margin-top:.5rem}
+.toc .l2{padding-left:1.4rem;font-size:.92rem}
+@media (max-width:700px){body{padding:0 18px 40px}.cover{margin:0 -18px 24px;padding:44px 18px 32px}}
+@media print{html{background:#fff}body{box-shadow:none;max-width:none}}
+.toc a{display:block}</style></head><body><section class="cover"><div class="kick">RESEARCH REPORT · 2026-12-04</div>
+<h1 class="title">AI加速下的全球密码学迁移<br>与数字资产系统性风险</h1>
+<div class="sub">2026年12月事件深度调查与风险评估</div>
+<div class="meta"><div><b>研究基准日：</b>2026年12月4日</div><div><b>研究范围：</b>AI辅助密码分析、后量子密码学迁移、比特币与以太坊安全架构、数字资产市场传导</div><div><b>报告性质：</b>公开资料研究；不构成投资建议或密码工程审计</div></div>
+<div class="core"><b>核心判断：</b>当前没有可靠证据表明主流密码体系已遭到可实施的全面攻破。真正发生变化的是密码学研究的发现速度、政府迁移时间表和关键基础设施升级压力。数字资产市场在杠杆、ETF资金流出与宏观流动性已偏弱的背景下，将这一长期基础设施风险提前折现为短期价格冲击。</div></section><section class="toc"><h1>目录</h1><div class="l1"><a href="#执行摘要">执行摘要</a></div><div class="l2"><a href="#关键结论">关键结论</a></div><div class="l1"><a href="#研究口径与证据等级">研究口径与证据等级</a></div><div class="l1"><a href="#第一章事件调查2026年12月2---3日的时间线与事实边界">第一章｜事件调查：2026年12月2---3日的时间线与事实边界</a></div><div class="l1"><a href="#第二章技术审查hawkanthropic格密码研究与量子攻击的现实边界">第二章｜技术审查：HAWK、Anthropic格密码研究与量子攻击的现实边界</a></div><div class="l2"><a href="#hawkai辅助密码分析已出现可复核的实证">2.1 HAWK：AI辅助密码分析已出现可复核的实证</a></div><div class="l2"><a href="#anthropic格密码研究安全裕度变化不等于ml-kem被攻破">2.2 Anthropic格密码研究：安全裕度变化不等于ML-KEM被攻破</a></div><div class="l2"><a href="#三种威胁不可混为一谈">2.3 三种威胁不可混为一谈</a></div><div class="l1"><a href="#第三章国家战略美国政策nist标准与产业迁移承诺">第三章｜国家战略：美国政策、NIST标准与产业迁移承诺</a></div><div class="l2"><a href="#nist迁移时间表不是简单的20302035二分法">3.1 NIST迁移时间表：不是简单的2030/2035二分法</a></div><div class="l2"><a href="#八家企业的承诺边界">3.2 八家企业的承诺边界</a></div><div class="l1"><a href="#第四章ai冲击从攻击研究加速到密码迁移时差">第四章｜AI冲击：从攻击研究加速到“密码迁移时差”</a></div><div class="l2"><a href="#hndl与数字资产的区别">4.1 HNDL与数字资产的区别</a></div><div class="l1"><a href="#第五章比特币公钥暴露utxo风险与治理难题">第五章｜比特币：公钥暴露、UTXO风险与治理难题</a></div><div class="l2"><a href="#公钥暴露存量6.04百万枚是暴露指标不是可盗数量">5.1 公钥暴露存量：6.04百万枚是暴露指标，不是可盗数量</a></div><div class="l2"><a href="#不同输出类型的暴露差异">5.2 不同输出类型的暴露差异</a></div><div class="l2"><a href="#bip-360的作用与边界">5.3 BIP-360的作用与边界</a></div><div class="l2"><a href="#比特币治理难点旧资产与共识规则">5.4 比特币治理难点：旧资产与共识规则</a></div><div class="l1"><a href="#第六章以太坊多层密码依赖与lean-ethereum路线">第六章｜以太坊：多层密码依赖与Lean Ethereum路线</a></div><div class="l1"><a href="#第七章金融传导etf杠杆托管与估值折价">第七章｜金融传导：ETF、杠杆、托管与估值折价</a></div><div class="l2"><a href="#月3日行情必须拆分价格清算与叙事">7.1 12月3日行情：必须拆分价格、清算与叙事</a></div><div class="l2"><a href="#etf资金流出是前置脆弱性">7.2 ETF资金流出是前置脆弱性</a></div><div class="l2"><a href="#金融机构可能如何重新定价">7.3 金融机构可能如何重新定价</a></div><div class="l1"><a href="#第八章产业影响后量子安全基础设施的成本与受益环节">第八章｜产业影响：后量子安全基础设施的成本与受益环节</a></div><div class="l1"><a href="#第九章三阶段情景分析当前中期与长期">第九章｜三阶段情景分析：当前、中期与长期</a></div><div class="l1"><a href="#第十章风险监测体系技术政策链上与金融市场">第十章｜风险监测体系：技术、政策、链上与金融市场</a></div><div class="l1"><a href="#结论市场提前交易的不是破解结果而是迁移时差">结论｜市场提前交易的不是破解结果，而是迁移时差</a></div><div class="l1"><a href="#附录a关键数字与引用时的口径说明">附录A｜关键数字与引用时的口径说明</a></div><div class="l1"><a href="#附录b主要公开来源">附录B｜主要公开来源</a></div></section><h1 id="执行摘要">执行摘要</h1>
+<p>2026年12月初的事件不应被概括为“量子计算机即将破解比特币”，也不应被淡化为普通的市场情绪波动。它由三条性质不同、时间上相邻的证据线构成：第一，AI模型辅助发现密码分析改进，HAWK案例已形成可复核的具体攻击成果；第二，Anthropic公布针对结构化格问题的量子算法研究，改变的是部分格问题的渐近安全分析，而非现实参数下的可行破解能力；第三，美国政府与八家科技企业同步强调后量子密码迁移，显示政策与产业层面的迁移紧迫性正在上升。</p>
+<p>这三条线索不能被合并为一个“密码学已经失守”的结论。NSA、ONCD与CISA在12月2日联合声明中明确表示，近期超级智能模型进展"does not present an immediate and widespread threat"于相关现用密码体系；八家企业的联合声明则是支持NIST标准并加速迁移，并未披露统一部署进度或宣布任何主流算法已被攻破。[1][2]</p>
+<p>AI能力方面，HAWK提供了比抽象预测更有力的实证：Anthropic称Claude Mythos Preview在约60小时研究中显著改进了对HAWK签名方案的密钥恢复攻击；NIST记录显示，HAWK团队于2026年7月29日撤回该候选算法。[3][4] 但这属于对一个尚未部署为主流生产标准的候选方案的专门攻击，不代表AI已能从安全实现的ECDSA、Schnorr或ML-KEM公钥直接恢复私钥。</p>
+<p>量子研究方面，CIRG认为Anthropic的格密码结果值得持续审查，但当前攻击远不足以破坏现行NIST标准。其说明甚至指出，即使假设执行2<sup>1000</sup>次量子操作，对最小参数集ML-KEM-512和ML-DSA-44仍远低于攻击所需成本。[5] 因而，研究意义在于安全裕度与结构化格假设需要持续复核，而非现行PQC标准已失效。</p>
+<p>市场方面，2026年11月美国现货比特币ETF录得约62.04亿美元净流出，IBIT约占84%，构成12月3日下跌前的资金面背景。[6] 12月3日BTC价格与清算数据存在交易所、时间窗口及统计范围差异。CoinGlass可检索的BTC清算页面显示当日清算约17.50亿美元、其中多头约14.47亿美元；这与此前整理资料所列20.86万人/17.61亿美元等全市场口径并不相同。正式引用必须注明统计范围，不宜拼接不同数据商的清算人数与金额。[7]</p>
+<p>长期风险的关键不是单一“量子倒计时”，而是密码迁移时差（Cryptographic Migration Gap）：密码学风险认知和攻击研究进展的速度，与云平台、金融机构、托管商、区块链协议和用户完成升级的速度之间的差距。比特币的难点主要在公钥暴露存量、历史UTXO与协议治理；以太坊则要协调账户签名、共识签名、数据可用性承诺和零知识证明等多层组件。</p>
+<h2 id="关键结论">关键结论</h2>
+<ul>
+<li><p>当前风险：没有证据显示主流生产密码体系已遭到广泛、即时、可实施的攻破。</p></li>
+<li><p>中期风险：AI降低了部分密码分析工作的研究门槛和时间成本，增加了算法审查、实现审计与迁移排期的不确定性。</p></li>
+<li><p>长期风险：足够强大的容错量子计算机将对基于椭圆曲线离散对数的签名体系构成理论性威胁；迁移需要多年，且不是简单替换一个算法库。</p></li>
+<li><p>数字资产风险：公钥暴露是未来量子攻击的目标面指标，不是当前可盗资产数量；协议升级、托管迁移与旧资产处置决定风险能否被管理。</p></li>
+<li><p>市场解释：12月3日的价格波动应被视为资金流出、杠杆清算、宏观流动性与密码学叙事叠加的结果，不能单因果归因于某篇论文或某份声明。</p></li>
+</ul>
+<h1 id="研究口径与证据等级">研究口径与证据等级</h1>
+<table style="width:98%;">
+
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>等级</strong></th>
+<th style="text-align: left;"><strong>定义</strong></th>
+<th style="text-align: left;"><strong>本报告用法</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A｜原始/官方材料</td>
+<td style="text-align: left;">政府声明、NIST报告、项目官方提案、论文原文</td>
+<td style="text-align: left;">用于政策日期、标准状态、技术主张与正式提案状态</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B｜专业研究/数据商</td>
+<td style="text-align: left;">Glassnode、CoinGlass、专业密码学审查组、学术机构</td>
+<td style="text-align: left;">用于链上暴露、清算和技术解释；需标注方法与时间窗口</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C｜媒体报道</td>
+<td style="text-align: left;">Reuters、AP及专业金融媒体</td>
+<td style="text-align: left;">用于事件脉络、市场背景和多源交叉验证</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D｜未充分核实/口径冲突</td>
+<td style="text-align: left;">无法追溯原始数据或定义不一致的数字</td>
+<td style="text-align: left;">仅作为待核对线索，不作为报告核心结论</td>
+</tr>
+</tbody>
+</table>
+<p>重要限制：部分12月3日市场数字及ETF基差交易平仓占比来自此前整理资料中的多套资料，但本轮公开检索未能将所有数字追溯至统一原始数据接口。因此，本报告保留可核实的数据点，并将无法确认的细分比例列为待核项。报告不把712万枚BTC暴露量作为确定值；当前可直接引用的Glassnode基准为2026年5月20日的604万枚、占已发行供应量30.2%。</p>
+<h1 id="第一章事件调查2026年12月2---3日的时间线与事实边界">第一章｜事件调查：2026年12月2---3日的时间线与事实边界</h1>
+<p>12月初事件的关键特征是“相邻发生、技术含义不同”。政府声明、企业联合表态、Anthropic格密码研究和比特币市场下跌在短时间内形成同一新闻周期，但时间上的邻近不构成因果证明。</p>
+<table style="width:99%;">
+
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>日期</strong></th>
+<th style="text-align: left;"><strong>事件</strong></th>
+<th style="text-align: left;"><strong>可确认事实</strong></th>
+<th style="text-align: left;"><strong>不能据此推导的结论</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2026-07-28</td>
+<td style="text-align: left;">Anthropic公布Claude辅助密码分析成果</td>
+<td style="text-align: left;">披露对HAWK签名方案的改进攻击，并披露对降轮AES的研究；Anthropic称相关发现不影响当前生产系统</td>
+<td style="text-align: left;">不能说AI已攻破主流生产密码</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2026-07-29</td>
+<td style="text-align: left;">HAWK团队撤回候选算法</td>
+<td style="text-align: left;">NIST页面明确记录撤回原因与Anthropic公布数学漏洞有关</td>
+<td style="text-align: left;">不能说NIST已撤销全部PQC标准</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2026-11-30</td>
+<td style="text-align: left;">Anthropic公布格密码研究；CIRG发布初步评估</td>
+<td style="text-align: left;">研究涉及部分结构化格问题；CIRG认为距离破坏现行标准仍很远</td>
+<td style="text-align: left;">不能把渐近改进等同于现实参数破解</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2026-12-02</td>
+<td style="text-align: left;">NSA、ONCD、CISA联合声明；八家企业联合支持迁移</td>
+<td style="text-align: left;">政府称目前不构成即时且广泛威胁，同时要求加速升级；企业支持NIST PQC标准</td>
+<td style="text-align: left;">不能说企业已公布统一部署计划</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2026-12-03</td>
+<td style="text-align: left;">BTC急跌、清算放大</td>
+<td style="text-align: left;">市场出现显著下跌与多头清算；11月ETF资金流出已构成前置压力</td>
+<td style="text-align: left;">不能把全部跌幅归因于密码学新闻</td>
+</tr>
+</tbody>
+</table>
+<p>政府声明最重要的两层信息必须同时保留：一方面，声明明确否认当前存在即时、广泛威胁；另一方面，它承认美国SI企业已经向政府披露影响部分现用密码安全性的发现，并称政府已与企业磋商。声明没有点名企业、算法或具体漏洞，因此不能断言Anthropic的格密码论文就是政府所指的发现。[1]</p>
+<p>八家企业联合声明的原文很短：支持美国政府引导组织迁移至NIST后量子密码标准，并加速互联网范围内的迁移。它没有提供统一部署路线、完成比例、预算或交付日期。[2] 因此应将其理解为行业层面的方向性承诺，而不是可量化的实施进度。</p>
+<h1 id="第二章技术审查hawkanthropic格密码研究与量子攻击的现实边界">第二章｜技术审查：HAWK、Anthropic格密码研究与量子攻击的现实边界</h1>
+<h2 id="hawkai辅助密码分析已出现可复核的实证">2.1 HAWK：AI辅助密码分析已出现可复核的实证</h2>
+<p>HAWK是一个面向后量子时代的数字签名候选方案，曾进入NIST额外数字签名标准化流程第三轮。Anthropic披露，Claude Mythos Preview在约60小时研究中帮助改进了针对HAWK的密钥恢复攻击；其公开说明称，该攻击将小参数HAWK-256的预期密钥恢复成本从约2<sup>64</sup>降至约2<sup>38</sup>。对于更大参数，Anthropic同时指出攻击仍不具现实可行性。NIST随后记录HAWK团队于2026年7月29日撤回候选算法。[3][4]</p>
+<p>这一案例的意义不是“AI能够破解所有密码”，而是AI模型已经能够在一个复杂、经过专家多年审查的候选密码方案上，协助发现此前未被充分利用的数学结构，并缩短攻击研究周期。它证明AI可以增强密码分析研究者的搜索、推导、代码验证与攻击优化能力。</p>
+<p>必须区分三个层次：第一，攻击算法在理论复杂度上得到改进；第二，针对某个参数集完成可复现实验或挑战实例恢复；第三，对广泛部署的生产系统形成现实攻击能力。HAWK案例跨越了前两个层次，但不能自动推导第三层。HAWK退出候选流程是密码标准化机制正常发挥作用的结果：候选算法在部署前被发现弱点，避免了其进入广泛生产环境。</p>
+<h2 id="anthropic格密码研究安全裕度变化不等于ml-kem被攻破">2.2 Anthropic格密码研究：安全裕度变化不等于ML-KEM被攻破</h2>
+<p>Anthropic于2026年11月30日公开一组格密码数学结果，重点涉及结构化格（尤其是模格）中的部分问题，并提出量子准多项式时间算法。相关结构与NIST后量子标准ML-KEM、ML-DSA所依赖的Module-LWE数学体系存在联系。其重要性在于：当结构化格的维度参数增长时，某些算法可能呈现比既有分析更好的渐近复杂度。</p>
+<p>但CIRG的初步评估明确指出，结果尚远不足以破坏当前NIST标准。评估还强调一个关键参数差异：Anthropic的渐近改进与格组件维度n的增长有关，而ML-KEM和ML-DSA提高安全等级的方式主要是增加组件秩k，同时保持n=256。CIRG进一步指出，即使以2<sup>1000</sup>次量子操作作为攻击预算，对ML-KEM-512和ML-DSA-44等最小参数集仍远远不够。[5]</p>
+<p>因此，准确结论应为：研究值得持续分析，因为它揭示了结构化格假设可能存在新的算法路径；但目前没有证据表明ML-KEM或ML-DSA的现实标准参数已被攻破，也没有理由据此停止采用NIST PQC标准。相反，CIRG建议继续迁移、在可承受时采用更高安全等级、考虑不同数学基础的混合方案，并增强密码敏捷性。</p>
+<h2 id="三种威胁不可混为一谈">2.3 三种威胁不可混为一谈</h2>
+<table style="width:99%;">
+
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>威胁类别</strong></th>
+<th style="text-align: left;"><strong>攻击对象/机制</strong></th>
+<th style="text-align: left;"><strong>当前判断</strong></th>
+<th style="text-align: left;"><strong>对金融系统的含义</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">AI辅助经典密码分析</td>
+<td style="text-align: left;">利用模型加速数学推导、参数优化、代码审计和攻击搜索</td>
+<td style="text-align: left;">已出现HAWK等实证，但能力高度依赖具体算法与参数</td>
+<td style="text-align: left;">提高算法审查频率，缩短漏洞响应和迁移决策周期</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">量子算法攻击</td>
+<td style="text-align: left;">Shor算法攻击RSA/ECC等公钥体系；格算法研究影响PQC安全分析</td>
+<td style="text-align: left;">理论威胁明确；现实容错量子硬件尚未达到破解所需规模</td>
+<td style="text-align: left;">需要多年期迁移，优先保护长期保密数据和长期密钥</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">实现层/供应链漏洞</td>
+<td style="text-align: left;">侧信道、随机数、密钥管理、协议实现、固件和配置错误</td>
+<td style="text-align: left;">可在没有量子计算机的情况下发生</td>
+<td style="text-align: left;">短期实际风险往往高于抽象算法突破，须纳入审计与托管治理</td>
+</tr>
+</tbody>
+</table>
+<p>AI辅助密码分析和量子计算并非同一机制。AI可以帮助研究人员寻找数学结构、优化已有攻击或发现实现缺陷；量子计算则可能通过Shor算法改变某些数学问题的计算复杂度。AI可能加快发现与验证过程，却不等于凭空提供足够的量子算力。</p>
+<h1 id="第三章国家战略美国政策nist标准与产业迁移承诺">第三章｜国家战略：美国政策、NIST标准与产业迁移承诺</h1>
+<p>12月2日政府声明将AI能力、数字基础设施安全和PQC迁移放在同一政策框架内。它明确表示美国SI企业已披露影响部分现用密码安全性的发现，但当前评估不构成即时且广泛威胁；同时政府将通过全政府、全产业协作加快升级。[1] 这更像是对既有迁移工程的加速，而不是一次宣布“密码学危机”的紧急通告。</p>
+<p>NIST于2026年10月27日发布NISTIR 8547《Transition to Post-Quantum Cryptography Standards》，为从量子脆弱公钥算法迁移到PQC签名和密钥建立方案提供路线框架。该报告支持EO 14412及OMB M-26-15的执行，并强调按风险优先级推进，而不是所有系统采用同一个截止日。[8]</p>
+<h2 id="nist迁移时间表不是简单的20302035二分法">3.1 NIST迁移时间表：不是简单的2030/2035二分法</h2>
+<p>美国的迁移时间表由两套<strong>适用对象不同、独立运行</strong>的安排构成：其一是针对联邦高价值资产、高影响系统及其他高敏感系统的提前迁移期限（图3-1A，含四个具体节点）；其二是NIST标准与指南对量子脆弱公钥算法的一般过渡安排（图3-1B，含两个过渡阶段）。两者不能合并为一条“2030/2035”线。</p>
+<figure class="fig">
+<svg viewBox="0 0 760 336" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:&#39;Noto Sans CJK SC&#39;,&#39;Noto Sans SC&#39;,sans-serif" role="img" aria-label="联邦高敏感系统提前迁移期限时间轴">
+<rect x="0.8" y="0.8" width="758.4" height="334.4" rx="8" fill="#fff" stroke="#C9D2DC"/><text x="20.0" y="28.0" font-size="15.5" font-weight="700" fill="#193750" text-anchor="start">A　联邦高价值资产、高影响系统及其他高敏感系统：提前迁移期限</text><text x="20.0" y="48.0" font-size="12" font-weight="400" fill="#8A94A0" text-anchor="start">来源：EO 14306、EO 14412、OMB M-26-15（经 NISTIR 8547 第4节转述）· 刻度：2029年7月—2032年6月</text><rect x="40.0" y="196" width="113.3" height="24" fill="#E1E8EF"/><text x="96.7" y="213.0" font-size="12.5" font-weight="500" fill="#44505E" text-anchor="middle">2029年</text><rect x="153.3" y="196" width="226.7" height="24" fill="#EEF2F6"/><text x="266.7" y="213.0" font-size="12.5" font-weight="500" fill="#44505E" text-anchor="middle">2030年</text><rect x="380.0" y="196" width="226.7" height="24" fill="#E1E8EF"/><text x="493.3" y="213.0" font-size="12.5" font-weight="500" fill="#44505E" text-anchor="middle">2031年</text><rect x="606.7" y="196" width="113.3" height="24" fill="#EEF2F6"/><text x="663.3" y="213.0" font-size="12.5" font-weight="500" fill="#44505E" text-anchor="middle">2032年</text><line x1="40" x2="728" y1="196" y2="196" stroke="#193750" stroke-width="2.4"/><path d="M728,191 l8,5 l-8,5z" fill="#193750"/><line x1="153.3" x2="153.3" y1="196" y2="220" stroke="#9AA7B5" stroke-width="1"/><line x1="380.0" x2="380.0" y1="196" y2="220" stroke="#9AA7B5" stroke-width="1"/><line x1="606.7" x2="606.7" y1="196" y2="220" stroke="#9AA7B5" stroke-width="1"/><line x1="154.0" x2="154.0" y1="160" y2="196" stroke="#1F6F8B" stroke-width="1.6"/><rect x="56.0" y="62" width="196" height="98" rx="5" fill="#fff" stroke="#1F6F8B" stroke-width="1.6"/><rect x="56.0" y="62" width="5" height="98" rx="2" fill="#1F6F8B"/><text x="70.0" y="84.0" font-size="14.5" font-weight="700" fill="#1F6F8B" text-anchor="start">不晚于 2030-01-02</text><text x="70.0" y="105.0" font-size="13.5" font-weight="400" fill="#1D2733" text-anchor="start">支持 TLS 1.3</text><text x="70.0" y="126.0" font-size="13.5" font-weight="400" fill="#1D2733" text-anchor="start">联邦机构 · 协议版本基线</text><text x="70.0" y="147.0" font-size="13.5" font-weight="400" fill="#1D2733" text-anchor="start">（非全面PQC部署）</text><circle cx="154.0" cy="196" r="8" fill="#1F6F8B" stroke="#1F6F8B" stroke-width="3"/><line x1="379.4" x2="379.4" y1="160" y2="196" stroke="#193750" stroke-width="1.6"/><rect x="281.4" y="62" width="196" height="98" rx="5" fill="#fff" stroke="#193750" stroke-width="1.6"/><rect x="281.4" y="62" width="5" height="98" rx="2" fill="#193750"/><text x="295.4" y="84.0" font-size="14.5" font-weight="700" fill="#193750" text-anchor="start">不晚于 2030-12-31</text><text x="295.4" y="105.0" font-size="13.5" font-weight="400" fill="#1D2733" text-anchor="start">采用PQC密钥建立</text><text x="295.4" y="126.0" font-size="13.5" font-weight="400" fill="#1D2733" text-anchor="start">高价值资产/高影响系统</text><text x="295.4" y="147.0" font-size="13.5" font-weight="400" fill="#1D2733" text-anchor="start">及其他高敏感系统</text><circle cx="379.4" cy="196" r="8" fill="#193750" stroke="#193750" stroke-width="3"/><line x1="606.0" x2="606.0" y1="160" y2="196" stroke="#193750" stroke-width="1.6"/><rect x="508.0" y="62" width="196" height="98" rx="5" fill="#fff" stroke="#193750" stroke-width="1.6"/><rect x="508.0" y="62" width="5" height="98" rx="2" fill="#193750"/><text x="522.0" y="84.0" font-size="14.5" font-weight="700" fill="#193750" text-anchor="start">不晚于 2031-12-31</text><text x="522.0" y="105.0" font-size="13.5" font-weight="400" fill="#1D2733" text-anchor="start">采用PQC数字签名</text><text x="522.0" y="126.0" font-size="13.5" font-weight="400" fill="#1D2733" text-anchor="start">高价值资产/高影响系统</text><text x="522.0" y="147.0" font-size="13.5" font-weight="400" fill="#1D2733" text-anchor="start">（密钥建立之后一年）</text><circle cx="606.0" cy="196" r="8" fill="#193750" stroke="#193750" stroke-width="3"/><line x1="379.4" x2="379.4" y1="220" y2="246" stroke="#8A94A0" stroke-width="1.6" stroke-dasharray="4 3"/><rect x="271.4" y="246" width="216" height="78" rx="5" fill="#fff" stroke="#8A94A0" stroke-width="1.6" stroke-dasharray="5 3"/><rect x="271.4" y="246" width="5" height="78" rx="2" fill="#8A94A0"/><text x="285.4" y="268.0" font-size="14.5" font-weight="700" fill="#8A94A0" text-anchor="start">2030-12-31（目标）</text><text x="285.4" y="289.0" font-size="13.5" font-weight="400" fill="#1D2733" text-anchor="start">尽可能降低量子风险</text><text x="285.4" y="310.0" font-size="13.5" font-weight="400" fill="#1D2733" text-anchor="start">OMB M-26-15 · 非硬性期限</text><circle cx="379.4" cy="196" r="8" fill="#fff" stroke="#8A94A0" stroke-width="3"/>
+</svg>
+<div class="gap">
+
+</div>
+<svg viewBox="0 0 760 238" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:&#39;Noto Sans CJK SC&#39;,&#39;Noto Sans SC&#39;,sans-serif" role="img" aria-label="NIST一般标准过渡时间轴">
+<rect x="0.8" y="0.8" width="758.4" height="236.4" rx="8" fill="#fff" stroke="#C9D2DC"/><text x="20.0" y="28.0" font-size="15.5" font-weight="700" fill="#193750" text-anchor="start">B　NIST标准下的一般过渡安排：量子脆弱公钥算法</text><text x="20.0" y="48.0" font-size="12" font-weight="400" fill="#8A94A0" text-anchor="start">来源：NISTIR 8547 第4.1节（表2、表4）· 刻度：2029年—2037年；与上图刻度独立，不可按位置直接对比</text><rect x="40.0" y="153.0" width="151.1" height="6" fill="#B8C2CD"/><rect x="191.1" y="151.0" width="377.8" height="10" fill="#D98E04"/><rect x="568.9" y="151.0" width="151.1" height="10" fill="#B3362B"/><path d="M720,147 l12,9 l-12,9z" fill="#B3362B"/><rect x="40.0" y="164" width="75.6" height="22" fill="#E1E8EF"/><text x="77.8" y="180.0" font-size="12" font-weight="500" fill="#44505E" text-anchor="middle">2029</text><rect x="115.6" y="164" width="75.6" height="22" fill="#EEF2F6"/><text x="153.3" y="180.0" font-size="12" font-weight="500" fill="#44505E" text-anchor="middle">2030</text><rect x="191.1" y="164" width="75.6" height="22" fill="#E1E8EF"/><text x="228.9" y="180.0" font-size="12" font-weight="500" fill="#44505E" text-anchor="middle">2031</text><rect x="266.7" y="164" width="75.6" height="22" fill="#EEF2F6"/><text x="304.4" y="180.0" font-size="12" font-weight="500" fill="#44505E" text-anchor="middle">2032</text><rect x="342.2" y="164" width="75.6" height="22" fill="#E1E8EF"/><text x="380.0" y="180.0" font-size="12" font-weight="500" fill="#44505E" text-anchor="middle">2033</text><rect x="417.8" y="164" width="75.6" height="22" fill="#EEF2F6"/><text x="455.6" y="180.0" font-size="12" font-weight="500" fill="#44505E" text-anchor="middle">2034</text><rect x="493.3" y="164" width="75.6" height="22" fill="#E1E8EF"/><text x="531.1" y="180.0" font-size="12" font-weight="500" fill="#44505E" text-anchor="middle">2035</text><rect x="568.9" y="164" width="75.6" height="22" fill="#EEF2F6"/><text x="606.7" y="180.0" font-size="12" font-weight="500" fill="#44505E" text-anchor="middle">2036</text><rect x="644.4" y="164" width="75.6" height="22" fill="#E1E8EF"/><text x="682.2" y="180.0" font-size="12" font-weight="500" fill="#44505E" text-anchor="middle">2037</text><rect x="184.1" y="149" width="14" height="14" transform="rotate(45 191.1 156)" fill="#fff" stroke="#193750" stroke-width="2.6"/><line x1="191.1" x2="191.1" y1="186" y2="196" stroke="#193750" stroke-width="1.4"/><text x="191.1" y="212.0" font-size="12.5" font-weight="700" fill="#193750" text-anchor="middle">2030年末</text><rect x="561.9" y="149" width="14" height="14" transform="rotate(45 568.9 156)" fill="#fff" stroke="#193750" stroke-width="2.6"/><line x1="568.9" x2="568.9" y1="186" y2="196" stroke="#193750" stroke-width="1.4"/><text x="568.9" y="212.0" font-size="12.5" font-weight="700" fill="#193750" text-anchor="middle">2035年末</text><line x1="380.0" x2="380.0" y1="140" y2="151" stroke="#D98E04" stroke-width="1.6"/><rect x="205.0" y="62" width="290" height="78" rx="5" fill="#fff" stroke="#D98E04" stroke-width="1.6"/><rect x="205.0" y="62" width="5" height="78" rx="2" fill="#D98E04"/><text x="219.0" y="84.0" font-size="14.5" font-weight="700" fill="#D98E04" text-anchor="start">阶段①　2030年后：弃用</text><text x="219.0" y="105.0" font-size="13.5" font-weight="400" fill="#1D2733" text-anchor="start">Deprecated · 不再推荐，仍允许有限使用</text><text x="219.0" y="126.0" font-size="13.5" font-weight="400" fill="#1D2733" text-anchor="start">需接受风险；为低风险与遗留系统留窗口</text><line x1="644.4" x2="644.4" y1="140" y2="151" stroke="#B3362B" stroke-width="1.6"/><rect x="505.0" y="62" width="214" height="78" rx="5" fill="#fff" stroke="#B3362B" stroke-width="1.6"/><rect x="505.0" y="62" width="5" height="78" rx="2" fill="#B3362B"/><text x="519.0" y="84.0" font-size="14.5" font-weight="700" fill="#B3362B" text-anchor="start">阶段②　2035年后</text><text x="519.0" y="105.0" font-size="14.5" font-weight="700" fill="#B3362B" text-anchor="start">不再允许 Disallowed</text><text x="519.0" y="126.0" font-size="13.5" font-weight="400" fill="#1D2733" text-anchor="start">NIST标准与指南下不得使用</text>
+</svg>
+<figcaption>
+<b>图3-1　美国PQC迁移时间表：联邦高敏感系统提前期限（A）与NIST一般过渡安排（B）</b><br>资料来源：NISTIR 8547（2026-10-27）第4节及表2、表4；EO 14306、EO 14412、OMB M-26-15。两条时间轴刻度彼此独立，仅用于区分适用范围，不应按图上位置比较两者的先后距离。
+</figcaption>
+</figure>
+<table class="t31">
+<thead>
+<tr>
+<th style="width:9%">
+类别
+</th>
+<th style="width:20%">
+时间节点
+</th>
+<th style="width:27%">
+适用范围
+</th>
+<th>
+要求与解释
+</th>
+</tr>
+</thead>
+<tbody>
+<tr class="grp">
+<td colspan="4">
+A　联邦高敏感系统的提前迁移期限（四个具体节点）
+</td>
+</tr>
+<tr>
+<td>
+节点①
+</td>
+<td>
+<b>不晚于2030-01-02</b>
+</td>
+<td>
+联邦机构（EO 14306；OMB M-26-15）
+</td>
+<td>
+支持 TLS 1.3。这是协议版本基线，<b>不是</b>PQC算法部署期限（见下方口径说明）。
+</td>
+</tr>
+<tr>
+<td>
+节点②
+</td>
+<td>
+<b>不晚于2030-12-31</b>
+</td>
+<td>
+联邦高价值资产、高影响系统；其他高敏感系统须给予同等优先级
+</td>
+<td>
+采用后量子密钥建立方案；长期敏感数据优先迁移。NISTIR 8547对“其他高敏感系统”表述为同等优先，未另设日期。
+</td>
+</tr>
+<tr>
+<td>
+节点③
+</td>
+<td>
+<b>2030-12-31</b>（目标）
+</td>
+<td>
+联邦机构（OMB M-26-15）
+</td>
+<td>
+“尽可能降低量子风险”的总体目标，属目标性要求，不是逐系统的硬性期限。
+</td>
+</tr>
+<tr>
+<td>
+节点④
+</td>
+<td>
+<b>不晚于2031-12-31</b>
+</td>
+<td>
+联邦高价值资产、高影响系统
+</td>
+<td>
+采用后量子数字签名方案；比密钥建立期限晚一年。
+</td>
+</tr>
+</tbody>
+<tbody>
+<tr class="grp">
+<td colspan="4">
+B　NIST标准与指南的一般过渡安排（两个过渡阶段）
+</td>
+</tr>
+<tr>
+<td>
+阶段①
+</td>
+<td>
+<b>2030年后：弃用</b>
+</td>
+<td>
+NIST标准下的量子脆弱公钥算法（RSA、ECDSA、EdDSA、DH/MQV等）
+</td>
+<td>
+不再推荐，仍允许有限使用，使用者需自行接受风险；为较低风险系统和遗留系统留出迁移窗口。
+</td>
+</tr>
+<tr>
+<td>
+阶段②
+</td>
+<td>
+<b>2035年后：不再允许</b>
+</td>
+<td>
+同上
+</td>
+<td>
+在NIST标准与指南下不得继续使用。该窗口<b>不覆盖</b>上列高敏感系统的更早期限。
+</td>
+</tr>
+</tbody>
+</table>
+<div class="callout tls">
+<div class="ct">
+口径说明：TLS 1.3 ≠ 要求所有通信在2030年前完成全面PQC部署
+</div>
+<ol>
+<li>
+<b>要求的是“支持”，不是“已完成PQC”。</b>2030-01-02这一日期要求联邦机构系统支持TLS 1.3（EO 14306；OMB M-26-15；NISTIR 8547第4节）。它规定的是协议版本，本身不含后量子算法要求。
+</li>
+<li>
+<b>PQC期限另有出处，且范围有限。</b>后量子密钥建立的联邦期限是2030-12-31、数字签名是2031-12-31，只适用于高价值资产、高影响系统等（节点②④），并非覆盖全部通信。
+</li>
+<li>
+<b>两者是前后衔接，而非同一要求。</b>NISTIR 8547将TLS列为早期优先事项，因其保护几乎所有联邦系统的传输数据；而目前主流的PQC/混合密钥交换方案面向TLS 1.3设计，先升级协议版本是后续引入PQC的前置条件之一。
+</li>
+<li>
+<b>一般用户适用B轴。</b>对不在上述范围内的系统，NIST的一般安排是2030年后弃用、2035年后不再允许；另有NSM-10（2022-05-04）提出2035年为联邦完成迁移的目标，该日期与NIST“不再允许”并非同一规则。
+</li>
+<li>
+<b>仍需跟踪具体应用指南。</b>NISTIR 8547指出，针对特定应用的指南（如后续的SP 800-52修订）可能要求更早迁移，应单独核对。
+</li>
+</ol>
+</div>
+<p>这一区分对金融机构非常重要：2035不是所有机构都可以等到的统一安全期限。需要说明的是，上述联邦期限直接约束的是联邦机构；金融机构并不因此自动受其约束，但可能经由监管要求、采购合同和供应链要求受到传导，并可将其作为内部迁移排期的参照。对长期保密数据、关键身份认证、高价值系统和可能遭遇“先窃取、后解密”（HNDL）的数据，应按更早时间表推进。</p>
+<h2 id="八家企业的承诺边界">3.2 八家企业的承诺边界</h2>
+<p>Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI和Oracle于12月2日联合支持美国政府关于采用NIST PQC标准并尽快加速迁移的指导。[2] 声明没有列出每家公司何时完成何种产品的迁移，也没有提供跨行业部署比例。Cloudflare等企业此前可能已有自身路线图，但不应把各家公司既有目标误读为这份联合声明中的共同承诺。</p>
+<p>对金融机构而言，企业声明的实际价值在于：云服务、身份系统、软件供应链、网络设备和安全基础设施提供商已将PQC迁移提升为跨行业协作议题。采购与外包合同应逐步加入算法清单、迁移路线、混合模式、密钥生命周期、证书更新和供应商证明等要求。</p>
+<h1 id="第四章ai冲击从攻击研究加速到密码迁移时差">第四章｜AI冲击：从攻击研究加速到“密码迁移时差”</h1>
+<p>本报告提出“密码迁移时差”（Cryptographic Migration Gap）作为核心分析框架：密码学风险认知、攻击研究或标准更新的速度，与依赖这些密码假设的基础设施完成替换、验证和运营切换的速度之间的差距。</p>
+<p>这一时差由四个环节构成：</p>
+<ol type="1">
+<li><p>发现速度：AI模型可能提升数学搜索、代码审计、形式化验证和攻击优化效率，使弱点被发现的时间更难预测。</p></li>
+<li><p>决策速度：监管机构、标准组织和企业安全委员会需要评估风险、选择算法、确定迁移优先级与预算。</p></li>
+<li><p>工程速度：资产盘点、依赖关系梳理、固件升级、证书体系改造、HSM替换、供应商协同和回归测试通常需要多年。</p></li>
+<li><p>治理速度：金融机构、区块链协议、托管商和用户必须就密钥迁移、旧资产兼容、责任分配和停用旧算法形成共识。</p></li>
+</ol>
+<p>迁移时差并不意味着算法明天就会失效，而是意味着系统在风险被重新评估后，可能仍需多年才能完成更换。其核心管理问题不是单纯购买PQC产品，而是识别所有依赖量子脆弱公钥密码的环节：TLS、VPN、代码签名、固件更新、PKI、身份认证、数据库加密密钥封装、备份和灾备系统。</p>
+<h2 id="hndl与数字资产的区别">4.1 HNDL与数字资产的区别</h2>
+<p>HNDL（Harvest Now, Decrypt Later）主要针对现在截获、未来解密的长期保密通信和数据。它对政府、医疗、金融交易记录、知识产权和长期商业机密尤其重要。它不意味着比特币历史交易数据可以被追溯性“解密”：比特币的核心量子风险是未来可能从已公开的椭圆曲线公钥恢复私钥，从而伪造签名、转移尚未花费的资产。两者属于不同的攻击目标和资产风险。</p>
+<h1 id="第五章比特币公钥暴露utxo风险与治理难题">第五章｜比特币：公钥暴露、UTXO风险与治理难题</h1>
+<h2 id="公钥暴露存量6.04百万枚是暴露指标不是可盗数量">5.1 公钥暴露存量：6.04百万枚是暴露指标，不是可盗数量</h2>
+<p>Glassnode于2026年5月20日估算，约604万枚BTC、占已发行供应量30.2%，处于公钥已暴露状态；其中结构性暴露约192万枚（9.6%），操作性暴露约412万枚（20.6%）。操作性暴露涉及地址重用、部分花费或托管行为等因素。[9]</p>
+<figure class="fig">
+<svg viewBox="0 0 760 246" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:&#39;Noto Sans CJK SC&#39;,&#39;Noto Sans SC&#39;,sans-serif" role="img" aria-label="比特币公钥暴露结构">
+<rect x="0.8" y="0.8" width="758.4" height="244.4" rx="8" fill="#fff" stroke="#C9D2DC"/><rect x="30.0" y="94" width="67.1" height="44" fill="#B3362B" stroke="#fff" stroke-width="2"/><rect x="97.1" y="94" width="144.0" height="44" fill="#D98E04" stroke="#fff" stroke-width="2"/><rect x="241.1" y="94" width="488.9" height="44" fill="#B8C2CD" stroke="#fff" stroke-width="2"/><text x="20.0" y="28.0" font-size="15.5" font-weight="700" fill="#193750" text-anchor="start">比特币已发行供应量按公钥暴露状态分布（at-rest，约20.03百万枚）</text><text x="20.0" y="48.0" font-size="12" font-weight="400" fill="#8A94A0" text-anchor="start">来源：Glassnode，2026-05-20；暴露 ≠ 可盗，仅表示公钥已可从链上获得</text><line x1="63.5" x2="63.5" y1="94" y2="82" stroke="#B3362B" stroke-width="1.4"/><text x="55.5" y="77.0" font-size="13" font-weight="700" fill="#B3362B" text-anchor="start">结构性暴露 1.92百万枚（9.6%）</text><line x1="169.1" x2="169.1" y1="138" y2="152" stroke="#D98E04" stroke-width="1.4"/><text x="169.1" y="170.0" font-size="13" font-weight="700" fill="#9A6200" text-anchor="middle">操作性暴露 4.12百万枚（20.6%）</text><text x="485.5" y="121.0" font-size="14" font-weight="700" fill="#1D2733" text-anchor="middle">未暴露 13.99百万枚（69.8%）</text><path d="M30.0,200 v8 H241.1 v-8" fill="none" stroke="#193750" stroke-width="1.6"/><text x="135.5" y="228.0" font-size="13.5" font-weight="700" fill="#193750" text-anchor="middle">公钥暴露合计 6.04百万枚（30.2%）</text>
+</svg>
+<figcaption>
+<b>图5-1　比特币已发行供应量按公钥暴露状态分布</b><br>资料来源：Glassnode，2026-05-20。结构性暴露与操作性暴露之和为6.04百万枚（30.2%）；暴露不等于可盗。
+</figcaption>
+</figure>
+<p>这里的“暴露”只表示相关公钥已经可从链上数据获得。在当前经典计算能力下，公开公钥并不等于私钥泄露，更不意味着这些BTC现在可以被盗。真正形成量子盗取风险，需要攻击者拥有足够强大的密码学相关量子计算机，并能够在具体算法和目标密钥条件下执行私钥恢复。</p>
+<p>2026年10月CoinDesk引用Glassnode更新数据称，超过600万枚BTC、约占流通量31.2%，公钥已暴露；该数据与5月30.2%的估计相比有更新，但不应将其与未经出处核实的712万枚/35.4%混用。[10] 本报告不采用712万枚作为正式基准。</p>
+<h2 id="不同输出类型的暴露差异">5.2 不同输出类型的暴露差异</h2>
+<table style="width:99%;">
+
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>类型/行为</strong></th>
+<th style="text-align: left;"><strong>公钥暴露特征</strong></th>
+<th style="text-align: left;"><strong>风险解释</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">早期P2PK</td>
+<td style="text-align: left;">公钥直接写入输出</td>
+<td style="text-align: left;">属于结构性长期暴露</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">P2PKH / P2WPKH</td>
+<td style="text-align: left;">通常在花费时揭示公钥；地址重用或部分花费会造成持续暴露</td>
+<td style="text-align: left;">未花费且未重用时可降低at-rest暴露，但花费广播后出现短时暴露窗口</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">P2TR / Taproot</td>
+<td style="text-align: left;">输出中包含内部公钥</td>
+<td style="text-align: left;">在Glassnode口径中属于结构性暴露类别</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">地址重用/托管操作</td>
+<td style="text-align: left;">原本可隐藏的公钥因重复使用或部分花费而公开</td>
+<td style="text-align: left;">属于操作性暴露，可通过钱包和托管实践部分降低</td>
+</tr>
+</tbody>
+</table>
+<h2 id="bip-360的作用与边界">5.3 BIP-360的作用与边界</h2>
+<p>BIP-360提出Pay-to-Merkle-Root（P2MR）输出类型，移除Taproot的密钥路径花费方式，目标是降低长期公钥暴露攻击风险。其官方状态仍为Draft。提案本身并不引入后量子签名，也不能完全防御交易进入mempool后公钥暴露的短时攻击；要获得更全面的保护，仍需后续引入后量子签名方案。[11]</p>
+<p>因此，BIP-360应被视为比特币逐步建立量子防护能力的协议基础设施之一，而不是已经完成的量子安全升级。它能降低一类暴露风险，却没有解决整个网络的签名算法替换。</p>
+<h2 id="比特币治理难点旧资产与共识规则">5.4 比特币治理难点：旧资产与共识规则</h2>
+<p>比特币的技术挑战与治理挑战交织。新创建的UTXO可以通过新输出类型逐步迁移；真正困难的是存量资产，尤其是长期不动、私钥遗失、持有人失联或历史持有者已经无法证明控制权的资产。</p>
+<ul>
+<li><p>迁移激励：用户必须主动将旧地址资产转入新的量子防护输出；若用户不迁移，风险仍留在旧UTXO上。</p></li>
+<li><p>旧签名处理：未来是否限制或停用旧签名，涉及共识规则、财产权、网络分叉和资产可支配性。</p></li>
+<li><p>丢失密钥资产：若网络未来改变旧签名有效性，可能影响无法迁移的资产；若完全不改变，则可能保留未来量子攻击目标。</p></li>
+<li><p>托管与交易所：大型托管商持有集中资产，必须披露公钥暴露库存、钱包迁移方案、密钥治理与应急演练。</p></li>
+<li><p>性能成本：后量子签名往往更大，可能增加交易体积、手续费、验证成本和区块空间需求。</p></li>
+</ul>
+<h1 id="第六章以太坊多层密码依赖与lean-ethereum路线">第六章｜以太坊：多层密码依赖与Lean Ethereum路线</h1>
+<p>以太坊的后量子问题不是单一账户签名替换。其密码学依赖分布在执行层、共识层、数据可用性和零知识证明系统中。Ethereum.org公开说明将关键领域归纳为ECDSA账户签名、BLS验证者签名、KZG承诺和ZK证明体系，并介绍Ethereum Foundation的后量子研究团队及Lean Ethereum路线。[12]</p>
+<table style="width:98%;">
+
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>层次</strong></th>
+<th style="text-align: left;"><strong>现有密码依赖</strong></th>
+<th style="text-align: left;"><strong>量子风险方向</strong></th>
+<th style="text-align: left;"><strong>公开研究路线</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">执行层账户</td>
+<td style="text-align: left;">ECDSA/secp256k1</td>
+<td style="text-align: left;">Shor算法理论上可从公钥恢复私钥</td>
+<td style="text-align: left;">账户抽象、后量子签名验证、迁移账户</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">共识层</td>
+<td style="text-align: left;">BLS签名与聚合</td>
+<td style="text-align: left;">椭圆曲线配对结构可受量子算法威胁</td>
+<td style="text-align: left;">leanXMSS、leanVM等哈希签名与聚合研究</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">数据可用性</td>
+<td style="text-align: left;">KZG多项式承诺</td>
+<td style="text-align: left;">依赖椭圆曲线配对与可信设置假设</td>
+<td style="text-align: left;">研究量子安全承诺方案</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ZK/扩容</td>
+<td style="text-align: left;">部分SNARK体系依赖椭圆曲线结构</td>
+<td style="text-align: left;">具体风险取决于证明系统与底层假设</td>
+<td style="text-align: left;">STARK及其他后量子证明体系</td>
+</tr>
+</tbody>
+</table>
+<p>Ethereum.org所列Lean Ethereum路线将约2029年作为核心后量子基础设施目标，但页面明确提示这些里程碑属于规划目标，名称、顺序和执行时间可能变化；完整执行层与生态迁移可能延续更久。[12] 因此，不能将2029写成全网完成迁移的保证日期。</p>
+<p>与比特币相比，以太坊有更丰富的协议升级与账户抽象工具，但其迁移范围也更复杂：钱包、智能合约、验证者、Rollup、桥、预言机和跨链基础设施都可能依赖不同的密码原语。其风险管理重点是确保协议层替换与应用层兼容同步推进。</p>
+<h1 id="第七章金融传导etf杠杆托管与估值折价">第七章｜金融传导：ETF、杠杆、托管与估值折价</h1>
+<h2 id="月3日行情必须拆分价格清算与叙事">7.1 12月3日行情：必须拆分价格、清算与叙事</h2>
+<p>可检索的CoinMarketCap历史页面显示，BTC/USDT在2026年12月3日的日线记录约为52,009.61美元，日变化约-11.76%；该页面采用UTC日线收盘口径。[13] 此前整理资料中的52,678.9美元低点、11.27%至11.74%跌幅等数据，属于不同交易平台或日内口径，不能与UTC日收盘直接替换。</p>
+<p>CoinGlass页面对12月3日清算的可见数据约为17.50亿美元，其中多头清算约14.47亿美元、空头约3.03亿美元；其页面另显示当日BTC清算交易者约91,138人。此前整理资料中的全市场统计为20.86万人/17.61亿美元，另有27.45万人/23.39亿美元一组。由于BTC单币统计与全市场统计范围不同，且交易者人数、清算金额和统计窗口可能不同，本报告不将这些数值拼接为一组统一指标。[7]</p>
+<table style="width:98%;">
+
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>指标</strong></th>
+<th style="text-align: left;"><strong>口径A（此前整理资料）</strong></th>
+<th style="text-align: center;"><strong>口径B（公开页面可检索）</strong></th>
+<th style="text-align: center;"><strong>报告处理</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">BTC价格</td>
+<td style="text-align: left;">日内低点约$52,678.9</td>
+<td style="text-align: center;">12/3 UTC日线约$52,009.61</td>
+<td style="text-align: center;">并列说明交易平台/日线口径差异</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">跌幅</td>
+<td style="text-align: left;">约-11.27%至-11.74%</td>
+<td style="text-align: center;">CoinMarketCap日线约-11.76%</td>
+<td style="text-align: center;">不选取单一百分比代表所有交易所</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">清算金额</td>
+<td style="text-align: left;">约$1.761bn；另有$2.339bn</td>
+<td style="text-align: center;">CoinGlass约$1.750bn（页面统计口径）</td>
+<td style="text-align: center;">金额需标注平台、资产范围与时间窗口</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">清算人数</td>
+<td style="text-align: left;">208,624；另有274,509</td>
+<td style="text-align: center;">CoinGlass BTC页面约91,138名交易者</td>
+<td style="text-align: center;">不得把BTC单币人数与全市场人数混用</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">多头占比</td>
+<td style="text-align: left;">约91.2%</td>
+<td style="text-align: center;">CoinGlass可见BTC口径约82.7%</td>
+<td style="text-align: center;">多头清算占主导可确认，精确占比依口径而异</td>
+</tr>
+</tbody>
+</table>
+<p>结论不是“数字越大越可信”，而是必须回到指标定义。清算人数不是唯一交易者人数的统一统计；平台可能按订单、账户或用户计数；清算金额也会因是否包含全市场衍生品、时间窗口和交易所覆盖范围而变化。</p>
+<h2 id="etf资金流出是前置脆弱性">7.2 ETF资金流出是前置脆弱性</h2>
+<p>公开报道汇总Farside Investors和SoSoValue日度数据后显示，美国现货比特币ETF在2026年11月净流出约62.04亿美元，创相关ETF自2024年推出以来最大单月净流出；IBIT约流出52.4亿美元，占总流出约84%。[6] 这一数据支持“市场在12月3日前已承受显著机构资金压力”的判断。</p>
+<p>此前整理资料中的其他统计包括57.8亿美元、53.9亿美元，以及基差交易平仓约占四成、IBIT占流出86%但其市场份额约61%。本轮未能把这些比例完整追溯到同一原始统计口径，因此不将其作为报告主结论。可稳健采用的结论是：11月ETF净流出约62亿美元，且IBIT占比较高；对基差交易平仓的具体贡献比例仍需另行核验。</p>
+<h2 id="金融机构可能如何重新定价">7.3 金融机构可能如何重新定价</h2>
+<ul>
+<li><p>托管风险溢价：ETF发行人、托管银行和交易所需要证明密钥库存盘点、签名算法升级、密钥轮换与应急迁移能力。</p></li>
+<li><p>网络治理折价：比特币旧资产处理、以太坊多层密码升级的可执行性，可能成为长期网络风险评估变量。</p></li>
+<li><p>基础设施资本开支：HSM、PKI、证书管理、云服务、网络设备与终端升级将带来多年迁移成本。</p></li>
+<li><p>流动性与抵押品折价：在风险认知升级但迁移尚未完成时，部分长期暴露资产或特定托管安排可能面临风险折价；这属于情景风险，不是当前已发生的统一折价。</p></li>
+<li><p>保险与合规成本：数字资产保险、审计和机构尽调可能要求披露PQC路线图、资产暴露分类与迁移控制。</p></li>
+</ul>
+<h1 id="第八章产业影响后量子安全基础设施的成本与受益环节">第八章｜产业影响：后量子安全基础设施的成本与受益环节</h1>
+<p>PQC迁移的商业影响不会只落在算法公司。真正的支出将分布在资产盘点、身份系统、密码库、HSM、云平台、网络设备、终端、软件供应链和运维流程。迁移项目往往需要先识别“哪里使用了公钥密码”，再确认供应商是否支持算法替换，最后执行互操作性测试和分阶段切换。</p>
+<table style="width:98%;">
+
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>参与方</strong></th>
+<th style="text-align: left;"><strong>主要工作</strong></th>
+<th style="text-align: left;"><strong>潜在成本/机会</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">云服务商与CDN</td>
+<td style="text-align: left;">TLS、证书、密钥交换、边缘网络和托管密钥服务升级</td>
+<td style="text-align: left;">基础设施研发、带宽与性能优化；可形成迁移服务收入</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">银行与金融机构</td>
+<td style="text-align: left;">PKI、HSM、支付、交易签名、VPN、身份系统和历史数据保护</td>
+<td style="text-align: left;">系统盘点、硬件更新、合规审计与停机风险</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">芯片与安全硬件厂商</td>
+<td style="text-align: left;">安全芯片、HSM、TPM、固件签名与随机数系统适配</td>
+<td style="text-align: left;">产品认证、固件更新、硬件替换周期</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">托管商/交易所</td>
+<td style="text-align: left;">钱包算法升级、密钥分层、地址迁移和冷存储治理</td>
+<td style="text-align: left;">密钥迁移、资产证明、业务连续性与责任风险</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">区块链协议与生态</td>
+<td style="text-align: left;">签名算法、验证规则、交易格式、钱包和节点软件升级</td>
+<td style="text-align: left;">链上数据膨胀、验证性能、硬分叉/软分叉治理</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">安全软件与咨询服务</td>
+<td style="text-align: left;">密码资产清单、密码敏捷性、迁移测试和红队评估</td>
+<td style="text-align: left;">长期项目服务与持续审计需求</td>
+</tr>
+</tbody>
+</table>
+<p>需要避免的投资叙事错误：PQC市场规模增长不等于某一家企业必然获得超额利润。算法标准制定、商业产品落地、采购预算控制和供应链议价能力属于不同层次。应分别评估标准兼容性、客户锁定、认证壁垒、研发投入、迁移项目收入和长期维护成本。</p>
+<h1 id="第九章三阶段情景分析当前中期与长期">第九章｜三阶段情景分析：当前、中期与长期</h1>
+<table style="width:99%;">
+
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>情景</strong></th>
+<th style="text-align: left;"><strong>触发条件</strong></th>
+<th style="text-align: left;"><strong>主要影响</strong></th>
+<th style="text-align: left;"><strong>监测重点</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">基准情景：有序迁移</td>
+<td style="text-align: left;">没有新的可实施主流算法攻击；NIST和产业按风险分阶段迁移</td>
+<td style="text-align: left;">短期波动反复，但系统风险通过多年升级逐步降低</td>
+<td style="text-align: left;">NIST标准更新、企业部署比例、链上迁移工具和钱包支持</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">加速情景：AI发现速度显著提升</td>
+<td style="text-align: left;">更多生产或候选算法出现可复核攻击；AI辅助漏洞发现周期缩短</td>
+<td style="text-align: left;">监管提前收紧；机构迁移预算上升；部分旧系统加速退役</td>
+<td style="text-align: left;">可复现实验、独立密码学审查、重大供应商公告、紧急补丁</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">压力情景：量子硬件或算法突破</td>
+<td style="text-align: left;">出现可验证的容错量子能力，或关键公钥体系遭到实际攻击</td>
+<td style="text-align: left;">旧密钥、长期暴露BTC和数字身份体系承压；市场可能出现流动性与托管信心冲击</td>
+<td style="text-align: left;">逻辑量子比特、纠错开销、门深度、真实密钥恢复演示、协议应急升级</td>
+</tr>
+</tbody>
+</table>
+<p>基准情景下，未来五年更可能看到的是迁移成本、合规要求和系统升级项目逐步增加，而不是量子攻击立即造成大规模资产失窃。加速情景的核心触发器是可复核攻击成果，而不是模型发布会或未经证实的能力宣称。压力情景则需要同时出现硬件、算法和工程条件的实质突破。</p>
+<p>Google Quantum AI发表于PRX Quantum的资源估算研究称，攻击secp256k1的椭圆曲线离散对数问题可能需要不超过约1,200个逻辑量子比特（并伴随特定门数量假设）。[14] 这是一项资源估算，不是“现有硬件距离只差某个数字”的简单倒计时。逻辑量子比特需要纠错，所需物理量子比特数量、错误率、门深度、连接结构和运行时间均是关键变量。</p>
+<h1 id="第十章风险监测体系技术政策链上与金融市场">第十章｜风险监测体系：技术、政策、链上与金融市场</h1>
+<table style="width:99%;">
+
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>监测维度</strong></th>
+<th style="text-align: left;"><strong>核心指标</strong></th>
+<th style="text-align: left;"><strong>观察频率</strong></th>
+<th style="text-align: left;"><strong>触发升级审查的信号</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">AI密码分析</td>
+<td style="text-align: left;">可复现攻击、攻击复杂度下降幅度、独立验证结果</td>
+<td style="text-align: left;">按事件</td>
+<td style="text-align: left;">攻击从候选算法扩展至生产标准或关键实现</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">量子硬件</td>
+<td style="text-align: left;">逻辑量子比特、纠错阈值、逻辑门错误率、Toffoli/门深度</td>
+<td style="text-align: left;">季度/重大进展</td>
+<td style="text-align: left;">出现独立可验证的密码学相关计算能力演示</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">政策标准</td>
+<td style="text-align: left;">NISTIR、FIPS、OMB、NSA/CISA公告和迁移截止日</td>
+<td style="text-align: left;">月度/政策更新</td>
+<td style="text-align: left;">关键系统期限提前或旧算法禁用范围扩大</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">云与企业部署</td>
+<td style="text-align: left;">TLS/PQC支持、混合密钥交换、HSM/PKI产品路线</td>
+<td style="text-align: left;">季度</td>
+<td style="text-align: left;">关键供应商未提供迁移路径或宣布紧急替换</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">比特币链上</td>
+<td style="text-align: left;">公钥暴露BTC、托管集中度、钱包迁移、BIP状态</td>
+<td style="text-align: left;">月度</td>
+<td style="text-align: left;">大规模托管迁移或共识提案进入正式部署阶段</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">以太坊生态</td>
+<td style="text-align: left;">Lean Ethereum里程碑、客户端互操作、账户抽象和ZK升级</td>
+<td style="text-align: left;">季度</td>
+<td style="text-align: left;">关键里程碑延迟或出现不兼容/安全缺陷</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">金融市场</td>
+<td style="text-align: left;">ETF净流量、基差、未平仓合约、资金费率、清算规模</td>
+<td style="text-align: left;">每日/每周</td>
+<td style="text-align: left;">资金持续外流与杠杆集中叠加重大密码学事件</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">托管与治理</td>
+<td style="text-align: left;">资产密钥清单、算法依赖、迁移演练、旧密钥处置政策</td>
+<td style="text-align: left;">半年/年度</td>
+<td style="text-align: left;">托管机构无法证明密钥治理与恢复能力</td>
+</tr>
+</tbody>
+</table>
+<h1 id="结论市场提前交易的不是破解结果而是迁移时差">结论｜市场提前交易的不是破解结果，而是迁移时差</h1>
+<p>2026年12月初的市场震荡，是一次用短期价格波动为一场需要数年完成的基础设施换代提前定价的事件。它暴露的不是椭圆曲线的数学脆弱性已经得到现实证明，而是加密资产行业在密码敏捷性、旧资产治理和托管体系升级方面存在结构性滞后。</p>
+<p>HAWK说明AI辅助密码分析已能在具体候选方案上取得可复核成果；Anthropic格密码研究则说明后量子算法自身也必须接受持续审查。政府与产业的迁移声明反映出风险管理的时间表正在加速，但不等于现行密码体系已经全面失效。</p>
+<p>未来五年真正值得跟踪的，不是单一的“量子计算机何时出现”，而是两组进度能否匹配：一组是AI辅助攻击研究与量子硬件的可验证进展；另一组是NIST标准、云平台、金融机构、托管商和区块链网络的迁移进度。两组进度之间的差值，就是数字资产长期密码学风险的核心变量。</p>
+<h1 id="附录a关键数字与引用时的口径说明">附录A｜关键数字与引用时的口径说明</h1>
+<table style="width:99%;">
+
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>数字/结论</strong></th>
+<th style="text-align: left;"><strong>本报告采用值</strong></th>
+<th style="text-align: left;"><strong>基准日期/来源</strong></th>
+<th style="text-align: left;"><strong>引用注意事项</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">BTC公钥at-rest暴露</td>
+<td style="text-align: left;">6.04m BTC / 30.2%</td>
+<td style="text-align: left;">Glassnode，2026-05-20</td>
+<td style="text-align: left;">不是被盗数量；定义为相关公钥已链上可见</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">BTC暴露更新观察</td>
+<td style="text-align: left;">&gt;6m BTC / 31.2%</td>
+<td style="text-align: left;">CoinDesk引用Glassnode，2026-10-08</td>
+<td style="text-align: left;">可作更新观察，不与5月口径直接拼接</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">11月美国现货BTC ETF净流出</td>
+<td style="text-align: left;">约$6.204bn</td>
+<td style="text-align: left;">Farside/SoSoValue汇总，2026-11</td>
+<td style="text-align: left;">IBIT约$5.24bn、约84%；按日度净流量汇总</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">12月3日BTC日线</td>
+<td style="text-align: left;">约$52,009.61；约-11.76%</td>
+<td style="text-align: left;">CoinMarketCap UTC日线</td>
+<td style="text-align: left;">不是所有交易所的日内最低价</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">12月3日清算</td>
+<td style="text-align: left;">CoinGlass页面约$1.75bn；BTC多头约$1.447bn</td>
+<td style="text-align: left;">CoinGlass，2026-12-03</td>
+<td style="text-align: left;">页面统计范围与全市场汇总不同；人数不能混用</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Google secp256k1资源估算</td>
+<td style="text-align: left;">≤约1,200逻辑量子比特（特定门数假设）</td>
+<td style="text-align: left;">Google Quantum AI / PRX Quantum，2026</td>
+<td style="text-align: left;">逻辑比特不等于物理比特；不是现成攻击能力</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NIST高敏感系统迁移</td>
+<td style="text-align: left;">2030密钥建立；2031数字签名</td>
+<td style="text-align: left;">NISTIR 8547，2026-10-27</td>
+<td style="text-align: left;">适用对象有限定，不是所有系统统一期限</td>
+</tr>
+<tr><td><strong>TLS 1.3支持</strong></td><td>2030-01-02前（联邦机构）</td><td>NISTIR 8547第4节；EO 14306；OMB M-26-15</td><td>协议版本基线，不是PQC全面部署期限；见3.1口径说明</td></tr><tr class="even">
+<td style="text-align: left;">NIST一般过渡窗口</td>
+<td style="text-align: left;">2030年后弃用；2035年后不再允许（NIST标准下）</td>
+<td style="text-align: left;">NISTIR 8547</td>
+<td style="text-align: left;">对高敏感系统存在更早期限</td>
+</tr>
+</tbody>
+</table>
+<h1 id="附录b主要公开来源">附录B｜主要公开来源</h1>
+<p><strong>[1] NSA / ONCD / CISA, Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities, 2026-12-02.<br />
+</strong><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/" class="uri">https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/</a></p>
+<p><strong>[2] OpenAI, Joint statement on transition to post-quantum cryptography, 2026-12-02.<br />
+</strong><a href="https://openai.com/index/joint-statement-post-quantum-cryptography/" class="uri">https://openai.com/index/joint-statement-post-quantum-cryptography/</a></p>
+<p><strong>[3] Anthropic, Discovering cryptographic weaknesses with Claude, 2026-07-28.<br />
+</strong><a href="https://www.anthropic.com/research/discovering-cryptographic-weaknesses" class="uri">https://www.anthropic.com/research/discovering-cryptographic-weaknesses</a></p>
+<p><strong>[4] NIST, Nine Candidates Advance to the Third Round of the Additional Digital Signatures PQC Process, 2026-05-14; includes HAWK withdrawal note dated 2026-07-29.<br />
+</strong><a href="https://www.nist.gov/news-events/news/2026/05/nine-candidates-advance-third-round-additional-digital-signatures-pqc" class="uri">https://www.nist.gov/news-events/news/2026/05/nine-candidates-advance-third-round-additional-digital-signatures-pqc</a></p>
+<p><strong>[5] Cryptography Incident Review Group, Initial Assessment of Anthropic's Findings on Lattice Cryptography, 2026-11-30.<br />
+</strong><a href="https://cirg.org/statements/1/" class="uri">https://cirg.org/statements/1/</a></p>
+<p><strong>[6] Farside/SoSoValue November 2026 ETF flow aggregation as reported in December 2026.<br />
+</strong><a href="https://steamdb.com/crypto/bitcoin-etf-record-november-outflows" class="uri">https://steamdb.com/crypto/bitcoin-etf-record-november-outflows</a></p>
+<p><strong>[7] CoinGlass, Bitcoin Liquidation Today, data page for 2026-12-03.<br />
+</strong><a href="https://www.coinglass.com/liquidations/bitcoin-today" class="uri">https://www.coinglass.com/liquidations/bitcoin-today</a></p>
+<p><strong>[8] NISTIR 8547, Transition to Post-Quantum Cryptography Standards, 2026-10-27.<br />
+</strong><a href="https://doi.org/10.6028/NIST.IR.8547" class="uri">https://doi.org/10.6028/NIST.IR.8547</a></p>
+<p><strong>[9] Glassnode, Measuring Bitcoin's Quantum-Exposed Supply, 2026-05-20.<br />
+</strong><a href="https://research.glassnode.com/measuring-bitcoins-quantum-exposed-supply/" class="uri">https://research.glassnode.com/measuring-bitcoins-quantum-exposed-supply/</a></p>
+<p><strong>[10] CoinDesk, Over 6 million bitcoin sit behind exposed public keys as AI warnings mount, 2026-10-08.<br />
+</strong><a href="https://www.coindesk.com/markets/2026/10/08/over-6-million-bitcoin-sit-behind-exposed-public-keys-as-ai-warnings-mount" class="uri">https://www.coindesk.com/markets/2026/10/08/over-6-million-bitcoin-sit-behind-exposed-public-keys-as-ai-warnings-mount</a></p>
+<p><strong>[11] BIP-360, Pay-to-Merkle-Root (P2MR), Draft specification.<br />
+</strong><a href="https://bitcoin.org/bip/360/" class="uri">https://bitcoin.org/bip/360/</a></p>
+<p><strong>[12] Ethereum.org, Post-quantum cryptography on Ethereum.<br />
+</strong><a href="https://ethereum.org/roadmap/security/quantum-resistance/" class="uri">https://ethereum.org/roadmap/security/quantum-resistance/</a></p>
+<p><strong>[13] CoinMarketCap, BTC/USDT historical daily data, 2026-12-03.<br />
+</strong><a href="https://coinmarketcap.com/currencies/bitcoin/btc/usdt/" class="uri">https://coinmarketcap.com/currencies/bitcoin/btc/usdt/</a></p>
+<p><strong>[14] Google Quantum AI et al., Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations, PRX Quantum 7 (2026).<br />
+</strong><a href="https://research.google/pubs/securing-elliptic-curve-cryptocurrencies-against-quantum-vulnerabilities-resource-estimates-and-mitigations-2/" class="uri">https://research.google/pubs/securing-elliptic-curve-cryptocurrencies-against-quantum-vulnerabilities-resource-estimates-and-mitigations-2/</a></p>
+<p><em>资料截点与免责声明：本报告以2026年12月4日为资料截点。公开资料可能存在更新、数据商回溯修订及统计方法差异。对尚未找到原始出处或定义不一致的数字，本报告明确保留为待核项。报告仅用于研究与风险讨论，不构成投资、法律或密码工程实施建议。</em></p>
+</body></html>

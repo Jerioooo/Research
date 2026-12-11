@@ -1,0 +1,418 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Nativity Christmas Card</title>
+<meta name="claude:search" content="A foldable Christmas card that opens in 3D. The cover shows the Star of Bethlehem over a stable; inside is a nativity crèche scene with Mary kneeling by the newborn Jesus in the manger, Joseph, the ox and donkey, angels, shepherds and sheep. A message panel with a Bible verse and a Christmas wish faces the scene. Dark midnight blue and gold, like a cathedral Christmas crib.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* Layout: one centered single-fold card in 3D. Cover hinges on its left edge and swings open to reveal a message panel (back of cover) beside the nativity scene.
+   On phones the open spread is shown one panel at a time, with a button to pan between them. */
+:root{
+  color-scheme:dark;
+  --night:#0a0f2c;
+  --indigo:#1b2350;
+  --gold:#e3b95c;
+  --gold-deep:#a97a20;
+  --paper:#eef0f6;
+  --ink:#17204a;
+  --lamp:#f4a948;
+  --display:"Cinzel Decorative","Cinzel",Georgia,serif;
+  --label:"Cinzel",Georgia,serif;
+  --serif:"EB Garamond",Georgia,"Times New Roman",serif;
+}
+html,body{height:100%;overflow-x:hidden}
+body{
+  margin:0;
+  padding-block:20px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  box-sizing:border-box;
+  background:radial-gradient(90% 70% at 50% 38%,#1f2d6e 0%,#10183f 55%,#0a0f2c 100%),var(--night);
+  color:#f3ead2;
+  font:16px/1.4 var(--serif);
+  overflow-x:clip;
+}
+.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.sky i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff3c9;opacity:.7;animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:.95}}
+
+.stage{
+  --w:min(42vw,52vh,420px);
+  position:relative;
+  min-height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,4vh,34px);
+  perspective:1900px;
+}
+.card{
+  --u:calc(var(--w) / 100);
+  position:relative;
+  width:var(--w);height:calc(var(--w) * 1.4);
+  transform-style:preserve-3d;
+  transform:translateX(0) rotateX(6deg) rotateY(-14deg);
+  transition:transform 1.5s cubic-bezier(.55,.05,.2,1);
+}
+.card[data-open="true"]{transform:translateX(calc(var(--w) / 2)) rotateX(6deg) rotateY(0deg)}
+
+.page,.face{position:absolute;inset:0;overflow:hidden;border-radius:2px 8px 8px 2px;box-shadow:0 28px 60px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.4)}
+.page{transform:translateZ(-1px);background:#0a0f2c}
+.page::after,.face.front::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.4),rgba(0,0,0,0) 7%)}
+.art{display:block;width:100%;height:100%}
+
+.cover{
+  position:absolute;inset:0;
+  transform-origin:left center;
+  transform-style:preserve-3d;
+  transition:transform 1.5s cubic-bezier(.55,.05,.2,1);
+}
+.card[data-open="true"] .cover{transform:rotateY(-180deg)}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.front{cursor:pointer;background:#0a0f2c}
+.face.front:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.face.back{
+  transform:rotateY(180deg);
+  background:var(--paper);color:var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u) * 7);text-align:center;
+  padding:calc(var(--u) * 8) calc(var(--u) * 9);box-sizing:border-box;
+}
+.face.back::before{content:"";position:absolute;inset:calc(var(--u) * 3);border:1px solid var(--gold-deep);border-radius:2px;pointer-events:none}
+.face.back::after{content:"";position:absolute;inset:calc(var(--u) * 4);border:1px solid rgba(169,122,32,.45);pointer-events:none}
+.face.back .crease{position:absolute;inset:0;pointer-events:none;background:linear-gradient(270deg,rgba(23,32,74,.22),rgba(23,32,74,0) 9%)}
+
+.msg-star{width:calc(var(--u) * 9);height:calc(var(--u) * 9);display:block;margin:0 auto}
+.msg h2{margin:0;font:700 calc(var(--u) * 6)/1.2 var(--display);letter-spacing:.02em;text-wrap:balance;color:var(--ink)}
+.msg .verse{margin:calc(var(--u) * 5) 0 0;font:italic 400 calc(var(--u) * 4.9)/1.35 var(--serif);text-wrap:pretty}
+.msg .cite{display:block;margin-top:calc(var(--u) * 1.5);font:600 calc(var(--u) * 2.9)/1 var(--label);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep)}
+.msg .wish{margin:calc(var(--u) * 5) 0 0;font:400 calc(var(--u) * 4.5)/1.35 var(--serif);text-wrap:balance}
+
+.controls{display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;z-index:2}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{
+  font:600 15px/1 var(--label);letter-spacing:.1em;text-transform:uppercase;
+  padding:14px 26px;border-radius:99px;border:0;cursor:pointer;
+  background:linear-gradient(#f3d27c,#d6a23f);color:#2a1a06;
+  box-shadow:0 6px 22px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.6);
+}
+.btn:hover{filter:brightness(1.07)}
+.btn:focus-visible{outline:3px solid #fff3c9;outline-offset:3px}
+.btn.ghost{background:rgba(27,35,80,.85);color:#f3ead2;border:1px solid rgba(227,185,92,.5);box-shadow:none}
+.hint{margin:0;font:italic 15px/1.3 var(--serif);color:#b9bfe0;min-height:1.3em;text-align:center}
+.pan{display:none}
+
+/* SVG motion */
+.tw{animation:tw 3.4s ease-in-out infinite}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 5s ease-in-out infinite}
+.breathe{transform-box:fill-box;transform-origin:center;animation:breathe 3.6s ease-in-out infinite}
+.flick{animation:flick 1.6s ease-in-out infinite}
+.float{animation:float 6s ease-in-out infinite}
+.hover{animation:hover 5s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.08) rotate(4deg)}}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.95;transform:scale(1.1)}}
+@keyframes flick{0%,100%{opacity:.8}30%{opacity:.5}60%{opacity:1}}
+@keyframes float{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-34px);opacity:0}}
+@keyframes hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.t-display{font-family:"Cinzel Decorative","Cinzel",Georgia,serif;font-weight:700}
+.t-label{font-family:"Cinzel",Georgia,serif;font-weight:500}
+
+@media (max-width:759px){
+  .stage{--w:min(84vw,50vh,380px)}
+  .card{transform:translateX(0) rotateX(5deg) rotateY(-10deg)}
+  .card[data-open="true"]{transform:translateX(0) rotateX(5deg) rotateY(0deg)}
+  .card[data-open="true"][data-view="message"]{transform:translateX(var(--w)) rotateX(5deg) rotateY(0deg)}
+  .pan{display:inline-block}
+}
+@media (prefers-reduced-motion:reduce){
+  .card,.cover{transition-duration:.01s}
+  .sky i,.tw,.pulse,.breathe,.flick,.float,.hover{animation:none}
+}
+</style>
+
+<div class="sky" id="sky" aria-hidden="true"></div>
+
+<main class="stage">
+  <div class="card" id="card" data-open="false" data-view="scene">
+
+    <!-- INSIDE RIGHT: the nativity -->
+    <div class="page">
+      <svg class="art" viewBox="0 0 400 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A nativity scene at night. Mary kneels in a blue mantle beside the infant Jesus lying in a manger of straw, glowing with golden light. Joseph stands holding a lantern. An ox and a donkey lean over the manger. Angels hover above the stable, the Star of Bethlehem shines overhead, and a sheep rests in the foreground.">
+        <defs>
+          <linearGradient id="s-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070c26"/><stop offset=".5" stop-color="#16225a"/><stop offset="1" stop-color="#2d2f7a"/></linearGradient>
+          <radialGradient id="s-gold"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".95"/><stop offset=".4" stop-color="#f7c75a" stop-opacity=".45"/><stop offset="1" stop-color="#f7c75a" stop-opacity="0"/></radialGradient>
+          <radialGradient id="s-warm" gradientUnits="userSpaceOnUse" cx="200" cy="405" r="200"><stop offset="0" stop-color="#ffb347" stop-opacity=".9"/><stop offset=".5" stop-color="#d9772b" stop-opacity=".38"/><stop offset="1" stop-color="#d9772b" stop-opacity="0"/></radialGradient>
+          <linearGradient id="s-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b8" stop-opacity=".65"/><stop offset="1" stop-color="#fff2b8" stop-opacity="0"/></linearGradient>
+          <linearGradient id="s-ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f2530"/><stop offset="1" stop-color="#15101a"/></linearGradient>
+          <pattern id="s-thatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)"><path d="M2 0V9" stroke="#a4803f" stroke-width="1.2" opacity=".55"/><path d="M6.5 0V9" stroke="#2b1a0c" stroke-width="1.4" opacity=".55"/></pattern>
+          <path id="s-star4" d="M0 -48 Q3 -3 48 0 Q3 3 0 48 Q-3 3 -48 0 Q-3 -3 0 -48Z"/>
+          <g id="s-angel">
+            <circle cx="0" cy="8" r="36" fill="url(#s-gold)" opacity=".55"/>
+            <path d="M-6 0 Q-42 -24 -35 18 Q-20 8 -6 14Z" fill="#e8edff"/>
+            <path d="M6 0 Q42 -24 35 18 Q20 8 6 14Z" fill="#e8edff"/>
+            <path d="M-10 2 L10 2 L18 46 Q0 52 -18 46Z" fill="#f8f5ff"/>
+            <path d="M-9 6 L-26 17" stroke="#f8f5ff" stroke-width="6" stroke-linecap="round"/>
+            <path d="M9 6 L26 17" stroke="#f8f5ff" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="0" cy="-9" r="8.5" fill="#f3cfa8"/>
+            <path d="M-9 -9 Q-9 -20 0 -20 Q9 -20 9 -9 Q6 -15 0 -15 Q-6 -15 -9 -9Z" fill="#e0b24a"/>
+            <ellipse cx="0" cy="-24" rx="10" ry="3.2" fill="none" stroke="#ffd966" stroke-width="1.6"/>
+          </g>
+        </defs>
+
+        <!-- sky -->
+        <rect width="400" height="560" fill="url(#s-sky)"/>
+        <g fill="#fff6d8">
+          <circle cx="30" cy="40" r="1.4" class="tw"/><circle cx="66" cy="84" r="1" /><circle cx="118" cy="40" r="1.5" class="tw" style="animation-delay:.8s"/>
+          <circle cx="150" cy="104" r="1"/><circle cx="250" cy="48" r="1.4" class="tw" style="animation-delay:1.6s"/><circle cx="296" cy="92" r="1"/>
+          <circle cx="352" cy="40" r="1.6" class="tw" style="animation-delay:.4s"/><circle cx="378" cy="110" r="1"/><circle cx="36" cy="128" r="1.2" class="tw" style="animation-delay:2.2s"/>
+          <circle cx="380" cy="186" r="1"/><circle cx="166" cy="28" r="1.1"/><circle cx="232" cy="114" r="1" class="tw" style="animation-delay:1.1s"/><circle cx="12" cy="92" r="1.1"/>
+        </g>
+
+        <!-- star of Bethlehem + beam -->
+        <polygon points="200,82 166,152 234,152" fill="url(#s-beam)"/>
+        <g transform="translate(200 72)">
+          <circle r="62" fill="url(#s-gold)" class="breathe"/>
+          <g class="pulse">
+            <use href="#s-star4" fill="#fff4c4"/>
+            <use href="#s-star4" fill="#ffe08a" transform="rotate(45) scale(.6)"/>
+            <circle r="5" fill="#fffdf2"/>
+          </g>
+        </g>
+
+        <!-- far hills, Bethlehem, shepherds -->
+        <path d="M0 330 Q70 270 140 305 T260 295 T400 280 L400 560 L0 560Z" fill="#151d4a"/>
+        <g fill="#0a0e2a">
+          <rect x="12" y="304" width="15" height="30"/><rect x="29" y="298" width="17" height="36"/><rect x="48" y="306" width="13" height="28"/><rect x="63" y="300" width="15" height="34"/>
+          <path d="M29 298 L37.5 292 L46 298Z"/><path d="M63 300 L70.5 294 L78 300Z"/>
+        </g>
+        <g fill="#f2b84a"><rect x="34" y="306" width="3" height="4"/><rect x="40" y="306" width="3" height="4"/><rect x="17" y="312" width="3" height="4"/><rect x="68" y="308" width="3" height="4"/><rect x="53" y="314" width="3" height="4"/></g>
+        <g fill="#0a0e2a">
+          <path d="M345 346 L345 326 Q345 318 352 318 Q359 318 359 326 L359 346Z"/><circle cx="352" cy="312" r="5"/>
+          <rect x="363" y="308" width="2" height="38"/><path d="M363 308 Q363 302 369 303" stroke="#0a0e2a" stroke-width="2" fill="none"/>
+          <ellipse cx="318" cy="342" rx="10" ry="6"/><circle cx="326" cy="338" r="3.5"/><ellipse cx="300" cy="344" rx="8" ry="5"/>
+        </g>
+        <path d="M0 380 Q90 332 180 370 T400 350 L400 560 L0 560Z" fill="#101638"/>
+
+        <!-- ground -->
+        <path d="M0 462 Q200 448 400 462 L400 560 L0 560Z" fill="url(#s-ground)"/>
+
+        <!-- stable back wall -->
+        <polygon points="48,470 48,238 200,148 352,238 352,470" fill="#2a1a12"/>
+        <polygon points="48,470 48,238 200,148 352,238 352,470" fill="url(#s-warm)"/>
+        <g stroke="#150b06" stroke-width="1.5" opacity=".55"><path d="M82 270V470M116 270V470M150 270V470M184 270V470M218 270V470M252 270V470M286 270V470M320 270V470"/></g>
+        <rect x="48" y="262" width="304" height="9" fill="#4a3220" stroke="#2a190c"/>
+        <!-- straw floor -->
+        <ellipse cx="200" cy="468" rx="150" ry="13" fill="#b78f3c" opacity=".85"/>
+        <g stroke="#e3c067" stroke-width="1.4" stroke-linecap="round" opacity=".9"><path d="M80 466l14-5M110 470l12-6M140 472l14-4M240 472l14-6M270 470l16-5M300 466l14-6M175 474l10-4M215 475l12-5M60 462l10-3M330 463l10-4"/></g>
+
+        <!-- posts + roof -->
+        <rect x="36" y="246" width="16" height="230" fill="#5a3b22" stroke="#2e1c0e"/>
+        <rect x="348" y="246" width="16" height="230" fill="#5a3b22" stroke="#2e1c0e"/>
+        <polygon points="-2,252 200,130 402,252 386,264 200,158 14,264" fill="#6b4a2a" stroke="#2e1c0e" stroke-width="1.5"/>
+        <polygon points="-2,252 200,130 402,252 386,264 200,158 14,264" fill="url(#s-thatch)"/>
+
+        <!-- ox & donkey -->
+        <g>
+          <path d="M160 355 L150 428 L196 428 L187 362Z" fill="#76768a"/>
+          <ellipse cx="172" cy="350" rx="15" ry="21" transform="rotate(-18 172 350)" fill="#8d8d9e"/>
+          <ellipse cx="183" cy="368" rx="9" ry="6.5" transform="rotate(-18 183 368)" fill="#d3d3dd"/>
+          <ellipse cx="160" cy="326" rx="4" ry="14" transform="rotate(-15 160 326)" fill="#8d8d9e"/><ellipse cx="160" cy="327" rx="2" ry="9" transform="rotate(-15 160 327)" fill="#d6a4a4"/>
+          <ellipse cx="178" cy="324" rx="4" ry="14" transform="rotate(14 178 324)" fill="#8d8d9e"/><ellipse cx="178" cy="325" rx="2" ry="9" transform="rotate(14 178 325)" fill="#d6a4a4"/>
+          <circle cx="178" cy="350" r="1.9" fill="#14141c"/><circle cx="187" cy="369" r="1.2" fill="#3b3b46"/>
+        </g>
+        <g>
+          <path d="M214 362 L204 428 L254 428 L247 357Z" fill="#74482c"/>
+          <ellipse cx="230" cy="352" rx="17" ry="22" transform="rotate(14 230 352)" fill="#8a5535"/>
+          <ellipse cx="229" cy="346" rx="5" ry="11" transform="rotate(14 229 346)" fill="#efe3cf"/>
+          <ellipse cx="221" cy="370" rx="11" ry="7.5" transform="rotate(14 221 370)" fill="#dab9a0"/>
+          <path d="M214 336 Q198 328 201 312" stroke="#f0e6cf" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M247 336 Q263 328 260 312" stroke="#f0e6cf" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <ellipse cx="210" cy="346" rx="8" ry="4" transform="rotate(-20 210 346)" fill="#74482c"/><ellipse cx="251" cy="346" rx="8" ry="4" transform="rotate(20 251 346)" fill="#74482c"/>
+          <circle cx="224" cy="352" r="2" fill="#14141c"/><circle cx="216" cy="371" r="1.2" fill="#3b2a22"/>
+        </g>
+
+        <!-- manger -->
+        <path d="M172 448 L242 474 M228 448 L158 474" stroke="#4a2f19" stroke-width="6" stroke-linecap="round"/>
+        <path d="M160 400 L240 400 L237 416 L163 416Z" fill="#3e2514"/>
+        <path d="M154 412 Q174 396 200 402 Q226 396 246 412 L240 420 L160 420Z" fill="#e0b94f"/>
+        <g stroke="#f4d77f" stroke-width="1.4" stroke-linecap="round"><path d="M164 406l10-6M180 402l8-4M214 402l8-5M230 404l10-4"/></g>
+
+        <!-- glow on the child -->
+        <circle cx="200" cy="398" r="70" fill="url(#s-gold)" class="breathe"/>
+
+        <!-- infant Jesus -->
+        <g>
+          <ellipse cx="206" cy="404" rx="27" ry="11.5" fill="#f6f1e4" stroke="#d6cdb4"/>
+          <path d="M194 399 Q207 410 224 400 M200 395 Q210 404 220 396" stroke="#d6cdb4" fill="none" stroke-width="1.2"/>
+          <circle cx="186" cy="398" r="11" fill="#f6d2b0"/>
+          <path d="M177 394 Q186 385 195 393 Q187 390 177 394Z" fill="#b98a55"/>
+          <path d="M180 397 Q182.5 399.2 185 397 M187.5 397 Q190 399.2 192.5 397" stroke="#7a5238" stroke-width="1" fill="none" stroke-linecap="round"/>
+          <path d="M184 403 Q186.5 405 189 403" stroke="#c0735f" stroke-width="1" fill="none" stroke-linecap="round"/>
+          <circle cx="180" cy="401" r="2.2" fill="#f0a49a" opacity=".6"/><circle cx="192" cy="401" r="2.2" fill="#f0a49a" opacity=".6"/>
+          <circle cx="186" cy="398" r="18" fill="none" stroke="#ffd966" stroke-width="1.6" opacity=".9"/>
+        </g>
+        <path d="M156 414 L244 414 L231 452 L169 452Z" fill="#6d4426" stroke="#3a2314" stroke-width="1.5"/>
+        <path d="M160 426 L240 426 M164 438 L236 438" stroke="#3a2314" stroke-width="1" opacity=".6"/>
+        <g stroke="#e0b94f" stroke-width="2" stroke-linecap="round"><path d="M168 414l-3-7M186 414l2-8M214 414l-2-7M232 414l5-6"/></g>
+
+        <!-- Mary -->
+        <g transform="translate(-14 0)">
+          <path d="M96 372 Q76 420 54 470 L196 470 Q192 432 170 402 Q150 372 128 366Z" fill="#2c4aa0" stroke="#1a2e6e" stroke-width="1.5"/>
+          <path d="M110 402 Q100 440 90 470 M140 412 Q150 442 160 470 M80 430 Q74 452 68 470" stroke="#1a2e6e" stroke-width="1.5" fill="none" opacity=".6"/>
+          <path d="M96 372 Q76 420 54 470" stroke="#e3b95c" stroke-width="2" fill="none" opacity=".85"/>
+          <path d="M150 446 Q172 446 188 470 L150 470Z" fill="#f1e6e6"/>
+          <path d="M108 346 Q106 316 130 316 Q154 318 152 346 Q152 372 140 388 L104 392 Q110 366 108 346Z" fill="#f2eef8" stroke="#c9c3dc"/>
+          <path d="M104 392 Q124 380 142 388 Q122 402 104 392Z" fill="#2c4aa0"/>
+          <ellipse cx="138" cy="344" rx="10" ry="13" transform="rotate(-8 138 344)" fill="#f3cfa8"/>
+          <path d="M136 342 Q140 345.5 144 342" stroke="#6b4a38" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <path d="M141 346 L143 350" stroke="#d9a47e" stroke-width="1" fill="none"/>
+          <path d="M138 354 Q141 356 144 353" stroke="#b4604f" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+          <circle cx="144" cy="350" r="3" fill="#f0a49a" opacity=".5"/>
+          <circle cx="130" cy="336" r="27" fill="#ffd966" fill-opacity=".14" stroke="#ecc45a" stroke-width="2"/>
+          <path d="M132 372 Q150 382 162 394" stroke="#3a5bb8" stroke-width="16" fill="none" stroke-linecap="round"/>
+          <ellipse cx="166" cy="396" rx="6.5" ry="4.6" transform="rotate(-30 166 396)" fill="#f3cfa8"/>
+          <path d="M160 392 Q166 390 172 394" stroke="#d9a47e" stroke-width="1" fill="none"/>
+        </g>
+
+        <!-- Joseph -->
+        <g>
+          <path d="M272 470 Q270 402 280 374 Q301 358 322 374 Q333 402 331 470Z" fill="#8c5b2e" stroke="#5a3718" stroke-width="1.2"/>
+          <path d="M278 382 Q300 370 324 384 L327 432 Q300 422 276 434Z" fill="#587a50" opacity=".92"/>
+          <path d="M276 434 Q300 424 327 432" stroke="#e3b95c" stroke-width="1.6" fill="none" opacity=".8"/>
+          <path d="M284 384 Q268 394 266 406" stroke="#8c5b2e" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <circle cx="266" cy="408" r="5" fill="#f0c9a0"/>
+          <circle cx="266" cy="428" r="26" fill="url(#s-gold)" class="flick"/>
+          <path d="M263 408 Q266 402 269 408" stroke="#3a2616" stroke-width="1.4" fill="none"/>
+          <rect x="257" y="412" width="18" height="24" rx="3" fill="#ffd27a" stroke="#3a2616" stroke-width="1.5" class="flick"/>
+          <path d="M257 424H275M266 412V436" stroke="#3a2616" stroke-width="1"/>
+          <circle cx="302" cy="350" r="22" fill="#ffd966" fill-opacity=".12" stroke="#ecc45a" stroke-width="2"/>
+          <circle cx="302" cy="350" r="14" fill="#f0c9a0"/>
+          <path d="M288 346 Q289 330 303 330 Q317 332 316 348 Q314 340 302 338 Q292 338 288 346Z" fill="#4a2f1c"/>
+          <path d="M291 352 Q293 373 303 375 Q313 373 315 352 Q307 362 302 362 Q296 362 291 352Z" fill="#4a2f1c"/>
+          <path d="M295 348 Q298 350.5 301 348 M304 348 Q307 350.5 310 348" stroke="#3a2616" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <path d="M339 336 L339 470" stroke="#5a3a1c" stroke-width="4" stroke-linecap="round"/>
+          <path d="M339 336 Q339 322 351 327" stroke="#5a3a1c" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </g>
+
+        <!-- angels -->
+        <g class="hover"><use href="#s-angel" transform="translate(82 138) scale(.95)"/></g>
+        <g class="hover" style="animation-delay:1.4s"><use href="#s-angel" transform="translate(322 152) scale(-.8 .8)"/></g>
+
+        <!-- sparks of light -->
+        <g fill="#ffe9a8">
+          <circle cx="170" cy="386" r="1.6" class="float"/><circle cx="196" cy="378" r="1.3" class="float" style="animation-delay:1.5s"/>
+          <circle cx="222" cy="384" r="1.6" class="float" style="animation-delay:3s"/><circle cx="236" cy="372" r="1.2" class="float" style="animation-delay:4.4s"/>
+          <circle cx="152" cy="376" r="1.2" class="float" style="animation-delay:2.2s"/>
+        </g>
+
+        <!-- sheep in the foreground -->
+        <g>
+          <g fill="#f3ecd9" stroke="#cfc4a6" stroke-width="1">
+            <circle cx="62" cy="508" r="10"/><circle cx="75" cy="503" r="11"/><circle cx="88" cy="508" r="10"/><circle cx="72" cy="515" r="9"/><circle cx="84" cy="516" r="8"/>
+          </g>
+          <ellipse cx="102" cy="509" rx="7" ry="6" fill="#3a3030"/><circle cx="105" cy="507" r="1.1" fill="#f3ecd9"/>
+          <path d="M96 504 Q92 498 98 499" stroke="#3a3030" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M66 522V529M80 523V530" stroke="#3a3030" stroke-width="2.6" stroke-linecap="round"/>
+        </g>
+
+        <text x="200" y="537" text-anchor="middle" class="t-label" font-size="11" letter-spacing="3.2" fill="#e3b95c">GLORIA IN EXCELSIS DEO</text>
+
+        <rect x="8" y="8" width="384" height="544" rx="5" fill="none" stroke="#e3b95c" stroke-width="2"/>
+        <rect x="14" y="14" width="372" height="532" rx="3" fill="none" stroke="#e3b95c" stroke-width=".8" opacity=".55"/>
+      </svg>
+    </div>
+
+    <!-- COVER (front) and INSIDE LEFT (back) -->
+    <div class="cover">
+      <div class="face front" id="front" role="button" tabindex="0" aria-label="Christmas card cover. Open the card.">
+        <svg class="art" viewBox="0 0 400 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="c-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060a22"/><stop offset=".55" stop-color="#17235c"/><stop offset="1" stop-color="#3a3589"/></linearGradient>
+            <radialGradient id="c-gold"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".95"/><stop offset=".4" stop-color="#f7c75a" stop-opacity=".4"/><stop offset="1" stop-color="#f7c75a" stop-opacity="0"/></radialGradient>
+            <linearGradient id="c-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b8" stop-opacity=".55"/><stop offset="1" stop-color="#fff2b8" stop-opacity="0"/></linearGradient>
+            <linearGradient id="c-foil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".5" stop-color="#e3b95c"/><stop offset="1" stop-color="#b98a2e"/></linearGradient>
+            <path id="c-star4" d="M0 -48 Q3 -3 48 0 Q3 3 0 48 Q-3 3 -48 0 Q-3 -3 0 -48Z"/>
+          </defs>
+          <rect width="400" height="560" fill="url(#c-sky)"/>
+          <g fill="#fff6d8">
+            <circle cx="40" cy="60" r="1.5" class="tw"/><circle cx="90" cy="130" r="1"/><circle cx="64" cy="220" r="1.3" class="tw" style="animation-delay:1s"/>
+            <circle cx="340" cy="70" r="1.5" class="tw" style="animation-delay:.5s"/><circle cx="312" cy="150" r="1"/><circle cx="360" cy="230" r="1.3" class="tw" style="animation-delay:2s"/>
+            <circle cx="130" cy="40" r="1"/><circle cx="270" cy="38" r="1.2" class="tw" style="animation-delay:1.6s"/><circle cx="30" cy="150" r="1"/><circle cx="378" cy="150" r="1"/>
+          </g>
+          <polygon points="200,150 150,448 250,448" fill="url(#c-beam)"/>
+          <g transform="translate(200 128) scale(1.9)">
+            <circle r="64" fill="url(#c-gold)" class="breathe"/>
+            <g class="pulse"><use href="#c-star4" fill="#fff4c4"/><use href="#c-star4" fill="#ffe08a" transform="rotate(45) scale(.6)"/><circle r="5" fill="#fffdf2"/></g>
+          </g>
+          <text x="200" y="318" text-anchor="middle" class="t-display" font-size="76" fill="url(#c-foil)">Noël</text>
+          <text x="200" y="350" text-anchor="middle" class="t-label" font-size="12" letter-spacing="4.5" fill="#e3b95c">GLORIA IN EXCELSIS DEO</text>
+          <path d="M120 372 H178 M222 372 H280" stroke="#e3b95c" stroke-width="1" opacity=".7"/>
+          <path d="M200 366 L204 372 L200 378 L196 372Z" fill="#e3b95c"/>
+          <path d="M0 486 Q100 446 200 474 T400 454 L400 560 L0 560Z" fill="#0c1236"/>
+          <g transform="translate(200 466)">
+            <circle cy="-6" r="34" fill="url(#c-gold)" opacity=".55"/>
+            <polygon points="-30,8 -30,-14 0,-34 30,-14 30,8" fill="#080c24"/>
+            <polygon points="-36,-12 0,-40 36,-12 32,-9 0,-33 -32,-9" fill="#05081a"/>
+            <rect x="-7" y="-6" width="14" height="14" fill="#f6b64e" class="flick"/>
+          </g>
+          <text x="200" y="526" text-anchor="middle" class="t-label" font-size="11" letter-spacing="4" fill="#b9a064">CHRISTMAS 2026</text>
+          <rect x="8" y="8" width="384" height="544" rx="5" fill="none" stroke="#e3b95c" stroke-width="2"/>
+          <rect x="14" y="14" width="372" height="532" rx="3" fill="none" stroke="#e3b95c" stroke-width=".8" opacity=".55"/>
+        </svg>
+      </div>
+
+      <div class="face back" id="back" inert>
+        <svg class="msg-star" viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0 -48 Q3 -3 48 0 Q3 3 0 48 Q-3 3 -48 0 Q-3 -3 0 -48Z" fill="#a97a20"/><path d="M0 -48 Q3 -3 48 0 Q3 3 0 48 Q-3 3 -48 0 Q-3 -3 0 -48Z" fill="#e3b95c" transform="rotate(45) scale(.55)"/></svg>
+        <div class="msg">
+          <h2>Unto us a child is born</h2>
+          <p class="verse">&ldquo;For unto you is born this day in the city of David a Saviour, which is Christ the Lord.&rdquo;<span class="cite">Luke 2:11</span></p>
+          <p class="wish">May the peace and light of that first night be with you and yours.</p>
+        </div>
+        <div class="crease"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="row">
+      <button class="btn" id="toggle" type="button" aria-expanded="false" aria-controls="card">Open the card</button>
+      <button class="btn ghost pan" id="pan" type="button" hidden>Read the message</button>
+    </div>
+    <p class="hint" id="hint">Tap the cover to open</p>
+  </div>
+</main>
+
+<script>
+(function(){
+  var card=document.getElementById('card'),front=document.getElementById('front'),back=document.getElementById('back'),
+      toggle=document.getElementById('toggle'),pan=document.getElementById('pan'),hint=document.getElementById('hint');
+
+  // background stars
+  var sky=document.getElementById('sky'),frag=document.createDocumentFragment();
+  for(var i=0;i<70;i++){
+    var s=document.createElement('i');
+    s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*100)+'%';
+    var sz=Math.random()<.2?3:2;s.style.width=s.style.height=sz+'px';
+    s.style.animationDelay=(Math.random()*4)+'s';s.style.animationDuration=(3+Math.random()*3)+'s';
+    frag.appendChild(s);
+  }
+  sky.appendChild(frag);
+
+  function setView(v){
+    card.dataset.view=v;
+    pan.textContent=v==='scene'?'Read the message':'See the scene';
+  }
+  function setOpen(o){
+    card.dataset.open=String(o);
+    toggle.textContent=o?'Close the card':'Open the card';
+    toggle.setAttribute('aria-expanded',String(o));
+    pan.hidden=!o;
+    back.inert=!o;
+    front.tabIndex=o?-1:0;
+    hint.textContent=o?'':'Tap the cover to open';
+    if(!o)setView('scene');
+  }
+  toggle.addEventListener('click',function(){setOpen(card.dataset.open!=='true')});
+  front.addEventListener('click',function(){setOpen(true)});
+  front.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();setOpen(true)}});
+  pan.addEventListener('click',function(){setView(card.dataset.view==='scene'?'message':'scene')});
+  setOpen(false);
+})();
+</script>
+
+</body></html>
